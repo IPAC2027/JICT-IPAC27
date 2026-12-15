@@ -2,24 +2,24 @@
 
 // Wed, 17 Jul 2024 13:17:39 +0000
 
-$folder_name ='jict_ipac25';
+$folder_name ='jict_ipac26';
 
 $cws_config['global']['root_path']		='/web/httpd/vhost-jacow.org/' .$folder_name;
 $cws_config['global']['root_url']		='https://www.jacow.org/' .$folder_name;
 
 $cws_config['global']['indico_server_url']  ='https://indico.jacow.org';
-$cws_config['global']['indico_event_id']    =81;
+$cws_config['global']['indico_event_id']    =95;
 $cws_config['global']['indico_token']	    ='';
 
-$cws_config['global']['conf_name'] 		='IPAC25';
-$cws_config['global']['conf_label']		="IPAC'25"; // name shown in emails and pages (default: conf_name)
-$cws_config['global']['conf_url']		='https://www.ipac25.org';
+$cws_config['global']['conf_name'] 		='IPAC26';
+$cws_config['global']['conf_label']		="IPAC'26"; // name shown in emails and pages (default: conf_name)
+$cws_config['global']['conf_url']		='https://www.ipac26.org';
 $cws_config['global']['emails'] =[ // conference addresses used as email senders and contacts
-    'contact'                =>'contact@ipac25.org',
-    'scientific_secretariat' =>'scientific.secretariat@ipac25.org',
-    'editor'                 =>'editor@ipac25.org',
-    'registration'           =>'registration@ipac25.org',
-    'peer_review'            =>'peer-review@ipac25.org'
+    'contact'                =>'contact@ipac26.org',
+    'scientific_secretariat' =>'scientific.secretariat@ipac26.org',
+    'editor'                 =>'editor@ipac26.org',
+    'registration'           =>'registration@ipac26.org',
+    'peer_review'            =>'peer-review@ipac26.org'
     ];
 $cws_config['global']['logo']		    ='html/logo.png';
 
@@ -32,36 +32,36 @@ $cws_config['global']['indico_oauth'] =[
 
 $cws_config['global']['admin'] ='stefano.deiuri@elettra.eu';
 
-$cws_config['global']['location'] ='Taipei, Taiwan';
-$cws_config['global']['timezone'] ='Asia/Taipei';
-$cws_config['global']['difftime_sec'] =8 *3600;
+$cws_config['global']['location'] ='Deauville, France';
+$cws_config['global']['timezone'] ='Europe/Paris';
+$cws_config['global']['difftime_sec'] =2 *3600;
 
 $cws_config['global']['dates'] =[
     'conference' =>[ 
-        'from'              =>'2025-06-01', 
-        'to'                =>'2025-06-06' 
+        'from'              =>'2026-05-17', 
+        'to'                =>'2026-05-22' 
         ],
     'abstracts_submission' =>[ 
-        'from'              =>'2024-10-07',
-        'deadline'          =>'2024-12-10 23:59:59',
-        'to'                =>'2024-12-17' 
+        'from'              =>'2025-10-09',
+        'deadline'          =>'2025-12-03 23:30:00',
+        'to'                =>'2025-12-03 23:30:00' 
         ],
     'papers_submission' =>[ 
-        'from'              =>'2025-04-20', 
-        'deadline'          =>'2025-05-28',        
-        'to'                =>'2025-06-06' 
+        'from'              =>'2026-03-10', 
+        'deadline'          =>'2026-05-13 23:59:59',        
+        'to'                =>'2026-05-22' 
         ],
     'registration' =>[ 
-        'from'              =>'2024-10-15 00:00:00', 
-        'early_bird_to'     =>'2025-02-28 23:59:59',
-        'deadline'          =>'2025-05-06 23:59:59', 
-        'to'                =>'2025-06-06 23:59:59',
-        'chart_to_deadline' =>'2025-06-01 23:59:59'
+        'from'              =>'2025-10-09 00:00:00', 
+        'early_bird_to'     =>'2026-03-17 23:59:59',
+        'deadline'          =>'2026-05-17 23:59:59', 
+        'to'                =>'2026-05-22 23:59:59',
+        'chart_to_deadline' =>'2026-05-17 23:59:59'
         ],
     'proceedings_office' =>[
-        'history_from'      =>'2025-05-28', 
-        'from'              =>'2025-05-29', 
-        'to'                =>'2025-06-06' 
+        'history_from'      =>'2026-05-13', 
+        'from'              =>'2026-05-14', 
+        'to'                =>'2026-05-22' 
         ]
     ];
 
@@ -105,7 +105,7 @@ $cws_config['hidden_sessions']
 
 $cws_config['indico_importer']['refs_final'] =false;
 
-$cws_config['indico_stats_importer']['registrants_form_id'] =70;
+$cws_config['indico_stats_importer']['registrants_form_id'] =false; // ID of the registration form in Indico (.../manage/registration/<ID>/)
 $cws_config['indico_stats_importer']['registrants_load_extra_data']=1;
 
 
