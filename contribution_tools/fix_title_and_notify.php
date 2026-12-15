@@ -17,11 +17,11 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-//require( 'ipac26_tools.php' );
+//require( 'contribution_tools.php' );
 
-require_once('ipac26_tools.php');
+require_once('contribution_tools.php');
 
-$cfg =config( 'IPAC26', false, false );
+$cfg =config( 'contribution_tools', false, false );
 $cfg["allow_roles"]=[];
 $cfg['verbose'] =0;
 //$cfg['disable_cache'] = true;
@@ -67,7 +67,7 @@ if(!($req_json["title"]==$contribs_qa_data[$contribution_id]["title"]["old"])) {
 update_contribution_title($contribution_id,$contribs_qa_data[$contribution_id]["title"]["sentence_case"]);
 
 $contribution_ids=array( $contribution_id );
-$sender_email="editor@ipac26.org";
+$sender_email=conf_email( 'editor' );
 //$sender_email="delerue@lal.in2p3.fr";
 $copy_for_sender=true;
 $recipient_role=array ( "speaker" );

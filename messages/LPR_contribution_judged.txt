@@ -1,7 +1,7 @@
-[IPAC'26] A LPR decision has been taken regarding your contribution ##Fcontribution_id## 
+[##conf_label##] A LPR decision has been taken regarding your contribution ##Fcontribution_id## 
 Dear {first_name} {last_name},
 
-Thank you for submitting your contribution ##Fcontribution_id## (Title: ##=title##) to the IPAC'26 LPR.
+Thank you for submitting your contribution ##Fcontribution_id## (Title: ##=title##) to the ##conf_label## LPR.
 The following decision has been taken regarding your paper: ##Fdecision##
 
 Comment by the LPR coordinator:

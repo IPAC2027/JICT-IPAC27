@@ -1,4 +1,4 @@
-[IPAC'26] You have been temporarilly allowed to submit an abstract
+[##conf_label##] You have been temporarilly allowed to submit an abstract
 Hello,
 
 Although the deadline for abstract submission is past, we are ready to accept your abstract for poster presentation. Please note that due to a large number of abstract submitted, your poster will initially be on the waiting list.
@@ -7,4 +7,4 @@ We have granted submission privileges to ##email##. Please submit your abstract 
 Best wishes,
 
 Nicolas Delerue
-(IPAC'26 Editor in chief)
+(##conf_label## Editor in chief)

@@ -18,9 +18,9 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-require( 'ipac26_tools.php' );
+require( 'contribution_tools.php' );
 
-$cfg =config( 'IPAC26', false, false );
+$cfg =config( 'contribution_tools', false, false );
 
 $cfg['verbose'] =0;
 //$cfg['disable_cache'] = true;

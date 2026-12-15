@@ -5,7 +5,9 @@
 $cws_config =[
 	'global' =>[
 		'conf_name'			=>'', // IPAC XX
+		'conf_label'		=>'', // IPAC'XX, shown in emails and pages (default: conf_name)
 		'conf_url'			=>'', // https://www.ipacXX.org/
+		'emails'			=>[], // contact, scientific_secretariat, editor, registration, peer_review
 		
 		'indico_server_url' =>'', // https://indico.jacow.org
 		'indico_event_id'	=>'', // XY
@@ -561,6 +563,15 @@ $cws_config =[
 	],
 
 	
+	//-------------------------------------------------------------------------------------------------
+	'contribution_tools' =>[
+		'name'			=>'Contribution tools',
+		'echo_mode'		=>'web',
+		'tmp_path'		=>'{tmp_path}/indico',
+		'template'		=>'template.html'
+		],
+
+
 	//-------------------------------------------------------------------------------------------------
 	'conference4me' =>[
 		'name'			=>'Conference4me Exporter',

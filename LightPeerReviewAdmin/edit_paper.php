@@ -67,8 +67,8 @@ if ($_POST){
     if (($_POST["submit_notify"])||($_POST["submit_silent"])){
         $post_content="";
         $post_content.="Recording judgement... <br/>";
-        $sender="peer-review@ipac26.org";
-        $bcc_address_array=array( "peer-review@ipac26.org" , "editor@ipac26.org" );
+        $sender=conf_email( 'peer_review' );
+        $bcc_address_array=array( conf_email( 'peer_review' ) , conf_email( 'editor' ) );
         $lpr_manager="EventPerson:35761";
         $copy_for_sender=true;
 
@@ -166,9 +166,9 @@ if ($_POST){
         print("<!--- result:\n");
         var_dump($ret);
         print(" --->\n");
-        $sender="peer-review@ipac26.org";
-        $bcc_address_array=array( "peer-review@ipac26.org" , "editor@ipac26.org" );
-        $bcc_address_array=array( "editor@ipac26.org" );
+        $sender=conf_email( 'peer_review' );
+        $bcc_address_array=array( conf_email( 'peer_review' ) , conf_email( 'editor' ) );
+        $bcc_address_array=array( conf_email( 'editor' ) );
         $lpr_manager="EventPerson:35761";
         $copy_for_sender=true;
         if (isset($_POST["apply_judgement_notify_me"])){

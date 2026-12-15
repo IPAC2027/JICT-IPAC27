@@ -8,7 +8,7 @@ Function for Light Peer Review
 
 */
 
-require_once('../IPAC26/ipac26_tools.php');
+require_once('../contribution_tools/contribution_tools.php');
 
 $days_for_review=7;
 $days_to_accept_invitation=3;

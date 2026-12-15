@@ -203,6 +203,42 @@ class JICT_OBJ {
 
 
 //----------------------------------------------------------------------------
+// Conference name to show in emails and pages
+function conf_label() {
+    global $cws_config;
+
+    return empty($cws_config['global']['conf_label']) ? $cws_config['global']['conf_name'] : $cws_config['global']['conf_label'];
+}
+
+//----------------------------------------------------------------------------
+// Conference email address, from $cws_config['global']['emails']
+function conf_email( $_name ) {
+    global $cws_config;
+
+    if (empty($cws_config['global']['emails'][$_name])) {
+        echo_error( "\n\nWrong configuration! Please check conference-config.php! (global\\emails\\$_name)\n\n\n" );
+        die;
+    }
+
+    return $cws_config['global']['emails'][$_name];
+}
+
+//----------------------------------------------------------------------------
+// Replace the conference placeholders in a message template
+function conf_text( $_text ) {
+    global $cws_config;
+
+    $text =str_replace( 
+        [ '##conf_label##', '##conf_url##', '##root_url##' ],
+        [ conf_label(), rtrim( $cws_config['global']['conf_url'], '/' ), rtrim( $cws_config['global']['root_url'], '/' ) ],
+        $_text );
+
+    if (strpos( $text, '##peer_review_email##' ) !== false) $text =str_replace( '##peer_review_email##', conf_email( 'peer_review' ), $text );
+
+    return $text;
+}
+
+//----------------------------------------------------------------------------
 function config( $_app =false, $_check_in_file_exit =false, $_check_in_file =true ) {
  global $cws_config, $cws_echo_mode;
  

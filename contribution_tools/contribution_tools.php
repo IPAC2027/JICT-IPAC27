@@ -98,14 +98,14 @@ class AI_REQUEST {
 function add_editor_to_contact_info(){    
     global $Indico;
     $req =$Indico->request( "/event/{id}/manage/settings/contact-info", 'POST', array(
-    "contact_emails"=> 	'[{"email":"contact@ipac26.org"},{"email":"scientific.secretariat@ipac26.org"},{"email":"editor@ipac26.org"},{"email":"registration@ipac26.org}]',
+    "contact_emails"=> 	json_encode( array( array( "email" => conf_email( 'contact' ) ), array( "email" => conf_email( 'scientific_secretariat' ) ), array( "email" => conf_email( 'editor' ) ), array( "email" => conf_email( 'registration' ) ) ) ),
  ));
 } //add_editor_to_contact_info()
 
 function remove_editor_from_contact_info(){    
     global $Indico;
     $req =$Indico->request( "/event/{id}/manage/settings/contact-info", 'POST', array(
-    "contact_emails"=> 	'[{"email":"contact@ipac26.org"},{"email":"scientific.secretariat@ipac26.org"},{"email":"registration@ipac26.org}]',
+    "contact_emails"=> 	json_encode( array( array( "email" => conf_email( 'contact' ) ), array( "email" => conf_email( 'scientific_secretariat' ) ), array( "email" => conf_email( 'registration' ) ) ) ),
  ));
 }  //remove_editor_from_contact_info()
 
@@ -410,7 +410,7 @@ function send_email_file_to_eventperson($file,$eventPerson,$sender_email,$copy_f
     if ($contribution){
         $filename=$cws_config['global']['messages_path']."/".$file;
         if (!(file_exists($filename))) die("File for message does not exist: ".$filename);
-        $message=file_get_contents($filename);
+        $message=conf_text( file_get_contents($filename) );
         $matches=[];
         $matchtxt='/##([a-zA-Z=@_:]+)##/';
         $returnValue = preg_match_all($matchtxt, $message, $matches);
@@ -510,7 +510,7 @@ function send_email_to_participant($subject,$body,$recipient_email,$sender_email
 
 function send_email_file_to_contributor_as_editor($file,$recipient_role,$contribution_ids,$copy_for_sender,$contribution=null){
     //add_editor_to_contact_info();
-    $sender_email="editor@ipac26.org";
+    $sender_email=conf_email( 'editor' );
     send_email_file_to_contributor($file,$recipient_role,$contribution_ids,$sender_email,$copy_for_sender,$contribution);
     //remove_editor_from_contact_info();
 } 
@@ -521,7 +521,7 @@ function send_email_file_to_contributor($file,$recipient_role,$contribution_ids,
     global $cws_config;
     $filename=$cws_config['global']['messages_path']."/".$file;
     if (!(file_exists($filename))) die("File for message does not exist: ".$filename);
-    $message=file_get_contents($filename);
+    $message=conf_text( file_get_contents($filename) );
     if ($contribution){
         $matches=[];
         $matchtxt='/##([a-zA-Z=@_:]+)##/';

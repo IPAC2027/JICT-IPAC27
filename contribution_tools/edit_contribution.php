@@ -21,9 +21,9 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-require( 'ipac26_tools.php' );
+require( 'contribution_tools.php' );
 
-$cfg =config( 'IPAC26', false, false );
+$cfg =config( 'contribution_tools', false, false );
 
 $cfg['verbose'] =0;
 //$cfg['disable_cache'] = true;
@@ -304,7 +304,7 @@ if (isset($queryArray["student_session"])){
     if (!($queryArray["silent"])){
         //sending message to submitter
         print("Sending notification to the submitter.<BR/>\n");
-        $message=file_get_contents("abstract_withdrawal_submitter_notification.txt");
+        $message=conf_text( file_get_contents("abstract_withdrawal_submitter_notification.txt") );
         $_POST["submit"]="Notify";
         $_POST['abstract_id']=$abstract_id;
         $_POST['subject']=substr($message,0,strpos($message,"\n"));

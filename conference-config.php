@@ -13,7 +13,7 @@ $folder_name = 'jict_ipac27';
 // --- where the app lives (LOCAL) -----------------------------
 // root_path: absolute path to THIS repo on the web server.
 // root_url:  the base URL the app is served under.
-$cws_config['global']['root_path'] = '/home/tong/tools/JICT-IPAC26';
+$cws_config['global']['root_path'] = __DIR__;
 $cws_config['global']['root_url']  = 'http://localhost:8000';
 
 // --- Indico connection --------------------------------------
@@ -22,8 +22,18 @@ $cws_config['global']['indico_event_id']   = 37; # 109;
 $cws_config['global']['indico_token']      = '';       // filled from conference-secrets.php
 
 $cws_config['global']['conf_name'] = 'JFIC'; // 'IPAC\'27';
+$cws_config['global']['conf_label'] = "IPAC'27"; // name shown in emails and pages (default: conf_name)
 $cws_config['global']['conf_url']  = 'https://ipac27.org';
 $cws_config['global']['logo']      = 'ipac27.png';
+
+// Conference addresses used as email senders and contacts (TODO: confirm)
+$cws_config['global']['emails'] = [
+    'contact'                => 'contact@ipac27.org',
+    'scientific_secretariat' => 'scientific.secretariat@ipac27.org',
+    'editor'                 => 'editor@ipac27.org',
+    'registration'           => 'registration@ipac27.org',
+    'peer_review'            => 'peer-review@ipac27.org',
+];
 
 // OAuth: ask the JACoW IT coordinator for client_id / client_secret.
 $cws_config['global']['indico_oauth'] = [
@@ -138,7 +148,7 @@ $cws_config['page_dashboard']['order']         = [ 'abstracts', 'registrants', '
 $cws_config['page_dashboard']['import_path']   = $cws_config['global']['root_path'] . '/stats';
 $cws_config['page_dashboard']['import_past_conferences'] = []; // e.g. [ 'IPAC25' ] if you have ipac25.json
 
-// SPC tools (SPC_tools/: vote.php, myvotes.php, count_votes.php; also used by IPAC26/*.php)
+// SPC tools (SPC_tools/: vote.php, myvotes.php, count_votes.php; also used by contribution_tools/stats.php and abstracts_qa.php)
 // Listed in the JICT tool menu (index.php) through 'name' + 'default_page'.
 $cws_config['SPC_tools'] = [
     'name'                => 'SPC tools',

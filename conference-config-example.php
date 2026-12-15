@@ -12,7 +12,15 @@ $cws_config['global']['indico_event_id']    =81;
 $cws_config['global']['indico_token']	    ='';
 
 $cws_config['global']['conf_name'] 		='IPAC25';
+$cws_config['global']['conf_label']		="IPAC'25"; // name shown in emails and pages (default: conf_name)
 $cws_config['global']['conf_url']		='https://www.ipac25.org';
+$cws_config['global']['emails'] =[ // conference addresses used as email senders and contacts
+    'contact'                =>'contact@ipac25.org',
+    'scientific_secretariat' =>'scientific.secretariat@ipac25.org',
+    'editor'                 =>'editor@ipac25.org',
+    'registration'           =>'registration@ipac25.org',
+    'peer_review'            =>'peer-review@ipac25.org'
+    ];
 $cws_config['global']['logo']		    ='html/logo.png';
 
 
@@ -130,7 +138,7 @@ $cws_config['page_dashboard']['import_past_conferences'] =[ 'IPAC23' ]; //you ne
 
 $cws_config['page_dashboard']['order'] =[ 'papers', 'abstracts', 'registrants', 'country' ];
 
-// SPC tools (SPC_tools/ voting pages; also used by IPAC26/*.php)
+// SPC tools (SPC_tools/ voting pages; also used by contribution_tools/stats.php and abstracts_qa.php)
 $cws_config['SPC_tools'] =[
     'name'                =>'SPC tools',
     'default_page'        =>'{app}/index.php',

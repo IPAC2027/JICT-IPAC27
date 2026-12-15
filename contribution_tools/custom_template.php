@@ -18,11 +18,11 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-require_once( 'ipac26_tools.php' );
+require_once( 'contribution_tools.php' );
 
 require_once('custom_template_functions.php');
 
-$cfg =config( 'IPAC26', false, false );
+$cfg =config( 'contribution_tools', false, false );
 $cfg["allow_roles"]=[];
 $cfg['verbose'] =0;
 //$cfg['disable_cache'] = true;
@@ -130,7 +130,7 @@ if (!($contribution_id)){
         }
         $content .="</ul>\n";
     }
-    $T->set( 'title', "Contributions of ".$user["first_name"]." ".$user["last_name"] ." at IPAC'26");
+    $T->set( 'title', "Contributions of ".$user["first_name"]." ".$user["last_name"] ." at ".conf_label());
     $content .="<BR/>\n";
     $content .="<BR/>\n";
     $content .="<BR/>\n";

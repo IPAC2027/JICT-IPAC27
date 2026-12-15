@@ -1,4 +1,4 @@
-[IPAC'26] A judgement is proposed for Contribution ID: ##Fcontribution_id## in your MC
+[##conf_label##] A judgement is proposed for Contribution ID: ##Fcontribution_id## in your MC
 Dear {first_name} {last_name},
 
 As part of the Light Peer Review process a judgement has been proposed on the following contribution:
@@ -22,7 +22,7 @@ Reviews:
 ##Ffull_review_txt##
 
 
-As MC Coordinator, we ask you to consider this proposed judgement and to please let us know within 48 hours if you disagree with this decision by emailing to peer-review@ipac26.org
+As MC Coordinator, we ask you to consider this proposed judgement and to please let us know within 48 hours if you disagree with this decision by emailing to ##peer_review_email##
 After that time, we will assume you are fine with it and we will proceed applying the judgement and notifying the author(s).
 
 

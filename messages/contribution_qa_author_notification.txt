@@ -1,7 +1,7 @@
-[IPAC'26] Please fix your contribution: {contribution_title}
+[##conf_label##] Please fix your contribution: {contribution_title}
 Dear {first_name} {last_name},
 
-Thank you for submitting a contribution to IPAC'26.
+Thank you for submitting a contribution to ##conf_label##.
 However, during the quality review of your contribution {contribution_id} ({contribution_title}) we noticed the following problem:
 
 ##explanations##
@@ -13,6 +13,6 @@ Modifications are allowed to fix these issues.
 Thank you in advance,
 
 Nicolas Delerue
-(IPAC'26 Editor in chief)
+(##conf_label## Editor in chief)
 
 PS: As the quality assessment (QA) of abstracts progrosses you may receive several notification regarding different QA issues.

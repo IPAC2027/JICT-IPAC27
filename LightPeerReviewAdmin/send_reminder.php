@@ -127,7 +127,7 @@ if (($reviewers)&&(count($reviewers)>0)){
                 $overdue=true;
                 //var_dump($reviewer);
                 if (($_POST)&&(($_POST["reviewer"]==$reviewer["id"])||($_POST["reviewer"]=="all"))){
-                    $bcc_address_array=array( "peer-review@ipac26.org"  );
+                    $bcc_address_array=array( conf_email( 'peer_review' )  );
                     $use_indico_token=true;
                     $use_session_token=false;        
                     //print("use_indico_token: $use_indico_token ,use_session_token: $use_session_token \n");
@@ -138,7 +138,7 @@ if (($reviewers)&&(count($reviewers)>0)){
                     } else {
                         $reminder_file="message_reminder_review_overdue.txt";
                     }
-                    $result=send_email_file_to_eventperson($reminder_file,"EventPerson:".$reviewer["event_id"],"peer-review@ipac26.org",$copy_for_sender,$contributions[$queryArray["contribution_id"]],$bcc_address_array,use_indico_token:$use_indico_token,use_session_token: $use_session_token);
+                    $result=send_email_file_to_eventperson($reminder_file,"EventPerson:".$reviewer["event_id"],conf_email( 'peer_review' ),$copy_for_sender,$contributions[$queryArray["contribution_id"]],$bcc_address_array,use_indico_token:$use_indico_token,use_session_token: $use_session_token);
                     //var_dump($result);
                     if ($result){
                         $rev_txt.=" Message sent succesfully.";

@@ -26,7 +26,7 @@ log in again. Voters only need reviewer rights on their tracks in Indico; readin
 the abstracts uses the API token, whose owner needs event management rights.
 
 Set `votes_to_cast_by_MC` to eight quotas, ordered MC1–MC8. Without this entry every SPC page (and the
-`IPAC26/` pages) stops with "App (SPC_tools) undefined!".
+`stats.php` and `abstracts_qa.php` in `contribution_tools/`) stops with "App (SPC_tools) undefined!".
 Each quota applies separately to first
 and second choices, and the counters warn rather than enforce limits.
 

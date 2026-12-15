@@ -1,9 +1,9 @@
-Invitation to review a paper for the IPAC'26 Light Peer Reviewing
+Invitation to review a paper for the ##conf_label## Light Peer Reviewing
 Dear {first_name} {last_name},
 
-I am contacting you regarding the IPAC'26 Light Peer Review (LPR).
+I am contacting you regarding the ##conf_label## Light Peer Review (LPR).
 
-We would appreciate your review of the manuscript described below, which has been submitted to the IPAC'26 LPR.
+We would appreciate your review of the manuscript described below, which has been submitted to the ##conf_label## LPR.
 
 Please read the abstract and let us know promptly whether or not you will be able to review the manuscript.
 
@@ -21,10 +21,10 @@ Could you let us know within the next two days if you accept to review this pape
 
 To allow the full reviewing to take place before the start of the conference, we would appreciate if you could submit your review within the next 7 days.
 
-To let us know, please click on the following link: <A HREF='https://jict.ipac26.org/LightPeerReview/paper_acceptance.php?contribution_id=##=id##'>https://jict.ipac26.org//LightPeerReview/paper_acceptance.php?contribution_id=##=id##</A> and answer the question on the form.
+To let us know, please click on the following link: <A HREF='##root_url##/LightPeerReview/paper_acceptance.php?contribution_id=##=id##'>##root_url##/LightPeerReview/paper_acceptance.php?contribution_id=##=id##</A> and answer the question on the form.
 
 Thank you for your help.
 
 Yours sincerely,
 ##@full_name##, 
-On behalf of the IPAC'26 Light Peer Review Scientific Publication Board
+On behalf of the ##conf_label## Light Peer Review Scientific Publication Board

@@ -1,4 +1,4 @@
-[IPAC'26] Update of the title of your contribution {contribution_id}
+[##conf_label##] Update of the title of your contribution {contribution_id}
 Dear {first_name} {last_name},
 
 During the quality assesments of your contribution {contribution_id}, it was noticed that the title did not match JACoW's requirements (titles must be submitted in sentence case).
@@ -9,4 +9,4 @@ If the change is incorrect (for example if some proper nouns or acronyms have no
 Best wishes,
 
 Nicolas Delerue
-(IPAC'26 Editor in chief)
+(##conf_label## Editor in chief)

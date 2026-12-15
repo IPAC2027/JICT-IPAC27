@@ -3,7 +3,7 @@
 /* Created by Nicolas.Delerue@ijclab.in2p3.fr
 2026.01.04 1st version
 
-This page display statistical data for IPAC'26
+This page display statistical data for the conference
 
 */
 if (str_contains($_SERVER["QUERY_STRING"],"debug")){
@@ -25,7 +25,7 @@ else {
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-require( 'ipac26_tools.php' );
+require( 'contribution_tools.php' );
 
 $cfg =config( 'SPC_tools', false, false );
 $cfg['verbose'] =0;

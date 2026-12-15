@@ -128,12 +128,12 @@ if (($queryArray["confirm"]==1)&&(!$cannot_assign)){
     } else {
         $content .= "<BR/>Reviewer ".$the_reviewer["email"]." added to the team<BR/>\n";
         comment_paper($queryArray["contribution_id"],"Inviting reviewer ".$the_reviewer["user_id"]);
-        $bcc_address_array=array( "peer-review@ipac26.org" );
+        $bcc_address_array=array( conf_email( 'peer_review' ) );
         $use_indico_token=true;
         $use_session_token=false;        
         //print("use_indico_token: $use_indico_token ,use_session_token: $use_session_token \n");
         $copy_for_sender=false;
-        send_email_file_to_eventperson("message_referee_request.txt","EventPerson:".$the_reviewer["id"],"peer-review@ipac26.org",$copy_for_sender,$contributions[$queryArray["contribution_id"]],$bcc_address_array,use_indico_token:$use_indico_token,use_session_token: $use_session_token);
+        send_email_file_to_eventperson("message_referee_request.txt","EventPerson:".$the_reviewer["id"],conf_email( 'peer_review' ),$copy_for_sender,$contributions[$queryArray["contribution_id"]],$bcc_address_array,use_indico_token:$use_indico_token,use_session_token: $use_session_token);
     }
     $content .= "<BR/><BR/>\n";
     $content .= "<A HREF='list_papers.php'>Go to the list of papers</A><BR/><BR/>\n";

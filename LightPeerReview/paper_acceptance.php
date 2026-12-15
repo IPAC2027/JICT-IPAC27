@@ -24,7 +24,7 @@ require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
 
 require('../LightPeerReviewAdmin/peer_review_functions.php');
-//require('../IPAC26/ipac26_tools.php');
+//require('../contribution_tools/contribution_tools.php');
 
 
 $cfg =config( 'LightPeerReview' );
@@ -129,8 +129,8 @@ if ($_POST){
         $reviewers_info[$this_person["user_id"]]=[];
         //print("Creating entry \n");
     }
-    $sender="peer-review@ipac26.org";
-    $bcc_address_array=array( "peer-review@ipac26.org" );
+    $sender=conf_email( 'peer_review' );
+    $bcc_address_array=array( conf_email( 'peer_review' ) );
     $lpr_manager="EventPerson:35761";
     $use_indico_token=true;
     $use_session_token=false;
@@ -148,7 +148,7 @@ if ($_POST){
         $reviewers_info[$this_person["user_id"]][$queryArray["contribution_id"]]="accepted";        
     } else {
         if (($_POST["action"]=="decline_no_review")||($_POST["action"]=="decline_not_eligible")){
-            $content .="Thanks you for your answer. We are sorry that you are unavailable to review papers for IPAC'26.<BR/>\n";
+            $content .="Thanks you for your answer. We are sorry that you are unavailable to review papers for ".conf_label().".<BR/>\n";
             send_email_file_to_eventperson("message_thank_you_no_review.txt","EventPerson:".$this_person["id"],$sender,$copy_for_sender,$contribution,$bcc_address_array,use_session_token:$use_session_token,use_indico_token:$use_indico_token);
             $reviewers_info[$this_person["user_id"]][$queryArray["contribution_id"]]="declined";
             $reviewers_info[$this_person["user_id"]]["unavailable"]=true;
@@ -170,9 +170,9 @@ if ($_POST){
     }
     $fwret=file_write_json(  $cws_config['global']['data_path']."/reviewers_info.json",$reviewers_info);
 } else {
-    //$content .="Thanks you for your help with IPAC'26 Light Peer Review process. Will you be able to review the contribution described above?<BR/>\n";
+    //$content .="Thanks you for your help with ".conf_label()." Light Peer Review process. Will you be able to review the contribution described above?<BR/>\n";
 
-    $content .="Thank you for your help with IPAC'26 Light Peer Review process.  As a reviewer, your job is to review the submitted papers and to propose that the paper be accepted, be rejected or be corrected by its author. The LPR manager will act as Judge, taking your feedback into account when deciding what to do.  We require a Ph.D. equivalent self-assessed experience for taking care of this task. More information will be sent to you after acceptance. Will you be able to review the contribution described above? <BR/>\n";
+    $content .="Thank you for your help with ".conf_label()." Light Peer Review process.  As a reviewer, your job is to review the submitted papers and to propose that the paper be accepted, be rejected or be corrected by its author. The LPR manager will act as Judge, taking your feedback into account when deciding what to do.  We require a Ph.D. equivalent self-assessed experience for taking care of this task. More information will be sent to you after acceptance. Will you be able to review the contribution described above? <BR/>\n";
     $action_url="paper_acceptance.php?contribution_id=".$queryArray["contribution_id"];
     if (str_contains($_SERVER["QUERY_STRING"],"debug")){
         $action_url.="&debug";
@@ -191,7 +191,7 @@ if ($_POST){
     $content .="<INPUT type='radio' name='action' value='decline_out_of_field'> It is out of my expertise.<BR/>\n";        
     $content .="<INPUT type='radio' name='action' value='decline_not_eligible'> I am not eligible to be a reviewer (student,...).<BR/>\n";        
     $content .="<INPUT type='radio' name='action' value='decline_temporarily_unavailable'> I am temporarily unavailable.<BR/>\n";        
-    $content .="<INPUT type='radio' name='action' value='decline_no_review'> I am not able to review papers for IPAC'26.<BR/>\n";        
+    $content .="<INPUT type='radio' name='action' value='decline_no_review'> I am not able to review papers for ".conf_label().".<BR/>\n";        
     if ($queryArray["force_user_by_email"]){
         $content .="<BR/>\n";
         $content .="<BR/>\n";

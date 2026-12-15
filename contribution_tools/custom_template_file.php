@@ -18,14 +18,14 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-//require( 'ipac26_tools.php' );
+//require( 'contribution_tools.php' );
 require_once('custom_template_functions.php');
 
 $logfile="../data/custom_template_generation.log";
 $latexfile="templates/jacow_latex_template.tex";
 $latexbibfile="templates/jacow_latex_template_bib.tex";
-$wordfile="templates/JACoW_MSWord_ipac26_custom.docx";
-$cfg =config( 'IPAC26', false, false );
+$wordfile="templates/JACoW_MSWord_custom.docx";
+$cfg =config( 'contribution_tools', false, false );
 $cfg["allow_roles"]=[];
 $cfg['verbose'] =0;
 //$cfg['disable_cache'] = true;

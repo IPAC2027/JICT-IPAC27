@@ -1,8 +1,8 @@
-Thank you for your reply regarding the IPAC'26 Light Peer Reviewing
+Thank you for your reply regarding the ##conf_label## Light Peer Reviewing
 Dear {first_name} {last_name},
 
 Thank you for your message.
-We have noted that you are unavailble to review for IPAC'26.
+We have noted that you are unavailble to review for ##conf_label##.
 
 Yours sincerely,
-The IPAC'26 Light Peer Review Scientific Publication Board
+The ##conf_label## Light Peer Review Scientific Publication Board
