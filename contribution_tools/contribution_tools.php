@@ -1462,61 +1462,6 @@ function check_lpr_rights(){
     }
 } // check_lpr_rights
 
-function clone_contribution_to_student_session($contribution_id,$contrib_track){
-    global $Indico;
-    global $contributions;
-    //Clone contribution                
-    $reqContrib =$Indico->request( "/event/{id}/manage/contributions/".$contribution_id."/clone", 'POST', false, array( 'return_data' =>true, 'quiet' =>true, 'disable_cache' =>true , 'use_session_token' => true ) );
-    var_dump($reqContrib["success"]);
-    if (!($reqContrib["success"]==true)){
-        print("Error cloning contribution: ".$reqContrib["content"]."<BR/>\n");
-        die("Stopping execution due to error.");
-    }
-    load_contributions(disable_contributions_cache: true, query_affiliations: false);
-    $new_contribution_id=array_last(array_keys($contributions));
-    print("New contribution ID: ".$new_contribution_id."<BR/>\n");
-    $ret=update_contribution_field($contribution_id,"custom_160","Cloned to student session: ".$new_contribution_id);
-    var_dump($ret);
-    print("<BR/>\n");
-    $ret=update_contribution_field($new_contribution_id,"custom_160","Cloned from contribution: ".$contribution_id);
-    var_dump($ret);
-    print("<BR/>\n");
-    print("<BR/>\nSet duration:<BR/>\n");
-    $post_data=array( "duration" => "14400" ,  );
-    $reqContrib =$Indico->request( "/event/{id}/manage/contributions/".$new_contribution_id."/duration", 'POST', $post_data ,  array(  'return_data' =>true, 'quiet' =>true, 'disable_cache' => true));
-    //var_dump($reqContrib);
-    if (!($Indico->api->response_code==200)){
-        print("Response code: ". $Indico->api->response_code. "<BR/>\n");
-    }
-    print("<BR/>\n");
-    print("Schedule contribution in room assigned for Sunday <BR/>\n");
-    print("Set schedule:<BR/>\n");
-    $post_data=array( "contribution_ids" => array ( intval($new_contribution_id) ) , "day" => "2026/05/17" );
-    $reqContrib =$Indico->request( "/event/{id}/manage/timetable/block/1400/schedule", 'POST', $post_data ,  array(  'return_data' =>true, 'quiet' =>true, 'disable_cache' => true));
-    //var_dump($reqContrib);
-    if (!($Indico->api->response_code==200)){
-        print("Response code: ". $Indico->api->response_code. "<BR/>\n");
-        die("Response code indicates an error, please investigate...");
-    }
-    print("Response code: ". $Indico->api->response_code. "<BR/>\n");
-    print("<BR/>\n");
-    $ret=assign_contribution_code($new_contribution_id,"");
-    if ($ret["value"]){
-        print("Code assigned successfully<BR/>\n");
-    } else {
-        print("Error assigning code: ".$ret["content"]."<BR/>\n");
-    }
-    print("<BR/>\n");
-
-    //assign track            
-    print("Assign track: ".$contrib_track["id"]." - ".$contrib_track["title"]." to contribution: ".$new_contribution_id."<BR/>\n");
-    $post_data=array( "track_id" => $contrib_track["id"] );
-    $reqTrack =$Indico->request( "/event/{id}/manage/contributions/".$new_contribution_id, 'PATCH', $post_data ,  array(  'return_data' =>true, 'quiet' =>true, 'disable_cache' => true));
-    var_dump($post_data);
-    var_dump($reqTrack);
-} // clone_contribution_to_student_session
-
-
  function addWatermark($x, $y, $watermarkText, $angle, $pdf)
 {
     $angle = $angle * M_PI / 180;

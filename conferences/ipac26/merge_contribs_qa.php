@@ -1,6 +1,8 @@
 <?php
 /* by Nicolas.delerue@ijclab.in2p3.fr
 
+NOTE: IPAC'26 only, kept for reference. Disabled for any other Indico event (see README.md).
+
 This page merges local and remote QA files (specific to IPAC'26 setup).
 9.03.2026 Creation
 
@@ -13,12 +15,13 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
     error_reporting(E_ALL);
 } //if debug
 
-require( '../config.php' );
+require( '../../config.php' );
+// IPAC'26 only: the values used here belong to its Indico event (see README.md)
+if (intval( $cws_config['global']['indico_event_id'] ) !== 95) die("This page is specific to IPAC'26 (Indico event 95) and is disabled for the configured event.\n");
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-//require( 'contribution_tools.php' );
 
-require_once('contribution_tools.php');
+require_once('../../contribution_tools/contribution_tools.php');
 
 $options=array(
     "ssl"=>array(
