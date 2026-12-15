@@ -12,9 +12,10 @@ $folder_name = 'jict_ipac27';
 
 // --- where the app lives (LOCAL) -----------------------------
 // root_path: absolute path to THIS repo on the web server.
-// root_url:  the base URL the app is served under.
+// root_url:  the base URL the app is served under, without a trailing slash.
+//            A server sets it with the JICT_ROOT_URL environment variable.
 $cws_config['global']['root_path'] = __DIR__;
-$cws_config['global']['root_url']  = 'http://localhost:8000';
+$cws_config['global']['root_url']  = rtrim( getenv( 'JICT_ROOT_URL' ) ?: 'http://localhost:8000', '/' );
 
 // --- Indico connection --------------------------------------
 $cws_config['global']['indico_server_url'] = 'https://indico.jacow.org';
@@ -39,7 +40,7 @@ $cws_config['global']['emails'] = [
 $cws_config['global']['indico_oauth'] = [
     'client_id'     => '',
     'client_secret' => '',
-    'redirect_uri'  => 'http://localhost:8000/indico_oauth.php?conf=' . substr( $folder_name, 5 ),
+    'redirect_uri'  => $cws_config['global']['root_url'] . '/indico_oauth.php',
 ];
 
 $cws_config['global']['admin']        = 'stefano.deiuri@elettra.eu';
