@@ -130,6 +130,25 @@ $cws_config['page_dashboard']['import_past_conferences'] =[ 'IPAC23' ]; //you ne
 
 $cws_config['page_dashboard']['order'] =[ 'papers', 'abstracts', 'registrants', 'country' ];
 
+// SPC tools (SPC_tools/ voting pages; also used by IPAC26/*.php)
+$cws_config['SPC_tools'] =[
+    'name'                =>'SPC tools',
+    'default_page'        =>'{app}/index.php',
+    // Indico event role codes (Event > Roles). Users must log out/in after a change.
+    'voter_roles'         =>[ 'SPC', 'SPM', 'SPO' ], // may open the pages AND are counted as voters
+    'admin_roles'         =>[ 'JAD' ],               // may open the pages, not counted as voters
+    'echo_mode'           =>'web',
+    'tmp_path'            =>'{tmp_path}/indico',
+    'template'            =>'template.html',
+    'template_vote'       =>'template_vote.html',
+    'template_my_votes'   =>'template_my_votes.html',
+    'template_count'      =>'template_count.html',
+    'votes_to_cast_by_MC' =>[ 0, 0, 0, 0, 0, 0, 0, 0 ], // 1st-choice quota per member for MC1..MC8 (same for 2nd choice)
+    ];
+// Page access = admins + voters (do not edit; change the two lists above)
+$cws_config['SPC_tools']['allow_roles'] =array_values( array_unique( array_merge(
+    $cws_config['SPC_tools']['admin_roles'], $cws_config['SPC_tools']['voter_roles'] ) ) );
+
 if ((empty($cws_config['global']['indico_token']))||(empty($cws_config['global']['indico_oauth']))) require( 'conference-secrets.php' );
 
 ?>

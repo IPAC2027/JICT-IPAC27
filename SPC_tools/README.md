@@ -11,11 +11,20 @@ the main `index.php` shows a "SPC tools" link (`default_page`), which opens
 `count_votes.php`. Locally, start `php -S localhost:8000` from the repository root
 and open http://localhost:8000/.
 
-Access is limited to the Indico event roles `JAD`, `SPC`, `SPM` and `SPO`
-(`allow_roles`). Roles are read at login and kept in the session: after changing
-the event or a user's roles, log out (`?cmd=logout`) and log in again. Change
-`allow_roles` if the event uses other role codes, and set `votes_to_cast_by_MC` to
-eight quotas, ordered MC1–MC8. Without this entry every SPC page (and the
+Roles are Indico event role codes, configured in two lists of the entry:
+
+- `voter_roles` (default `SPC`, `SPM`, `SPO`): may open the pages, and their
+  reviews are counted as votes by `counter.php` (`count_votes.php`, `myvotes.php`).
+  Reviews by anyone else are reported as "vote by an unexpected user" and ignored.
+- `admin_roles` (default `JAD`): may open the pages but are not counted as voters.
+
+`allow_roles`, used by the login check, is built from the two lists right after the
+entry; don't edit it directly. Roles are read at login and kept in the session:
+after changing the event, the lists or a user's roles, log out (`?cmd=logout`) and
+log in again. Voters only need reviewer rights on their tracks in Indico; reading
+the abstracts uses the API token, whose owner needs event management rights.
+
+Set `votes_to_cast_by_MC` to eight quotas, ordered MC1–MC8. Without this entry every SPC page (and the
 `IPAC26/` pages) stops with "App (SPC_tools) undefined!".
 Each quota applies separately to first
 and second choices, and the counters warn rather than enforce limits.

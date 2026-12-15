@@ -30,9 +30,11 @@ for ($imc=1;$imc<=8;$imc++){
 
 $roles =$Indico->request( '/event/{id}/manage/roles/api/roles/', 'GET', false, [ 'return_data' =>true ]);
 //var_dump($roles);
+// Voter roles come from $cws_config['SPC_tools']['voter_roles'] (conference-config.php)
+$voter_roles =$cws_config['SPC_tools']['voter_roles'] ?? [ 'SPC', 'SPM', 'SPO' ];
 $voters=[];
 foreach ($roles as $role) {
-    if (in_array($role["code"],array("SPC","SPM","SPO"))){
+    if (in_array($role["code"],$voter_roles)){
         foreach($role["members"] as $member){
             /*
             $voter_found=false;

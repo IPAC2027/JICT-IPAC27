@@ -143,8 +143,9 @@ $cws_config['page_dashboard']['import_past_conferences'] = []; // e.g. [ 'IPAC25
 $cws_config['SPC_tools'] = [
     'name'                => 'SPC tools',
     'default_page'        => '{app}/index.php',
-    // JACoW admins + the SPC roles counted as voters in SPC_tools/counter.php
-    'allow_roles'         => [ 'JAD', 'SPC', 'SPM', 'SPO', 'IDF'],
+    // Indico event role codes (Event > Roles). Users must log out/in after a change.
+    'voter_roles'         => [ 'SPC', 'SPM', 'SPO', 'IDF' ], // may open the pages AND are counted as voters
+    'admin_roles'         => [ 'JAD', 'EA'],                      // may open the pages, not counted as voters
     'echo_mode'           => 'web',
     'tmp_path'            => '{tmp_path}/indico',
     'template'            => 'template.html',
@@ -154,6 +155,9 @@ $cws_config['SPC_tools'] = [
     // TODO: 1st-choice quota per SPC member (MC1..MC8); 2nd-choice quota is the same, expected total = 2x
     'votes_to_cast_by_MC' => [ 1, 1, 1, 1, 1, 1, 1, 1 ],
 ];
+// Page access = admins + voters (do not edit; change the two lists above)
+$cws_config['SPC_tools']['allow_roles'] = array_values( array_unique( array_merge(
+    $cws_config['SPC_tools']['admin_roles'], $cws_config['SPC_tools']['voter_roles'] ) ) );
 
 // Pull in the Indico token + OAuth credentials (keeps secrets out of git)
 if ( ( empty( $cws_config['global']['indico_token'] ) ) || ( empty( $cws_config['global']['indico_oauth'] ) ) ) {
