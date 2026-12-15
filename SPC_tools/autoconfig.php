@@ -12,10 +12,13 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
     error_reporting(E_ALL);
 } //if debug on
 
-//print('autoconfig');
+// Discovery details are printed only with ?debug, so they don't end up in the pages.
+$autoconfig_debug =str_contains($_SERVER["QUERY_STRING"],"debug");
 
-$tracksfile=$cws_config['global']['data_path']."/conference_tracks.json";
-$questionsfile=$cws_config['global']['data_path']."/questions_numbers.json";
+// DATA_PATH is the resolved data directory; $cws_config['global']['data_path'] is
+// still the raw "{root_path}/data" template, which made the cache files unwritable.
+$tracksfile=DATA_PATH."/conference_tracks.json";
+$questionsfile=DATA_PATH."/questions_numbers.json";
 /*
 if ($cws_config['global']['indico_event_id']==37) {
     $cws_config['SPC_tools']['first_question_id'] =19; //to find this value check an abstract on which you voted
@@ -35,26 +38,28 @@ if ((!($questions))||(str_contains($_SERVER["QUERY_STRING"],"reload_config"))){
     $qid=false;
     while((!$qid)&&($abstract=next($Indico->data[$data_key]['abstracts']))){
         $base_url='/event/{id}/abstracts/'.$abstract['id'].'/review/track/'.$abstract["submitted_for_tracks"][0]['id'];
-        print($base_url);
-        $abstract_key= $Indico->request( $base_url, 'GET', false, $_rqst_cfg);
-        //var_dump($abstract_key);
-        //var_dump($Indico->data[$abstract_key]);
-        print("<BR/>\n");
+        if ($autoconfig_debug) print($base_url."<BR/>\n");
+        $abstract_key= $Indico->request( $base_url, 'GET', false, array( 'quiet' =>true ));
         if ($Indico->data[$abstract_key]) {
             $matches = null;
             //$returnValue = preg_match_all("#<div id=\\\"track-".$abstract["submitted_for_tracks"][0]['id']."-question_(.*)\\\"#", $Indico->data[$abstract_key] , $matches);
             $returnValue = preg_match_all("#track-".$abstract["submitted_for_tracks"][0]['id']."-question_([0-9]+)\"#", $Indico->data[$abstract_key]["html"] , $matches);
-            var_dump(array_unique($matches[1])); 
-            $cws_config['SPC_tools']['first_question_id'] =  current(array_unique($matches[1]));      
-            $cws_config['SPC_tools']['second_question_id'] = next(array_unique($matches[1]));
-            var_dump(array_unique($matches[1])); 
-            print('first_question_id= '.$cws_config['SPC_tools']['first_question_id']);  
-            print('second_question_id= '.$cws_config['SPC_tools']['second_question_id']);  
-            $questions=[];
-            $questions['first_question_id']=$cws_config['SPC_tools']['first_question_id'];
-            $questions['second_question_id']=$cws_config['SPC_tools']['second_question_id'];
-            $fwquestions=file_write_json($questionsfile,$questions);
-            $qid=true;
+            $question_ids =array_values(array_unique($matches[1]));
+            if (count($question_ids)>=2) {
+                $cws_config['SPC_tools']['first_question_id'] =$question_ids[0];
+                $cws_config['SPC_tools']['second_question_id'] =$question_ids[1];
+                if ($autoconfig_debug) {
+                    print('first_question_id= '.$cws_config['SPC_tools']['first_question_id']."<BR/>\n");
+                    print('second_question_id= '.$cws_config['SPC_tools']['second_question_id']."<BR/>\n");
+                }
+                $questions=[];
+                $questions['first_question_id']=$cws_config['SPC_tools']['first_question_id'];
+                $questions['second_question_id']=$cws_config['SPC_tools']['second_question_id'];
+                if (!file_write_json($questionsfile,$questions)) {
+                    error_log("SPC_tools autoconfig: unable to write $questionsfile");
+                }
+                $qid=true;
+            }
         } // if match
     } // while each abstract
 } else {
@@ -71,11 +76,13 @@ if (!(array_key_exists('tracks', $cws_config['SPC_tools']))){
     //load tracks file
     $tracks=file_read_json( $tracksfile, true );
     if ((!($tracks))||(str_contains($_SERVER["QUERY_STRING"],"reload_config"))){
-        if (!($tracks)){
-            //if unable to read the tracks file
-            print("Unable to read the tracks, fetching them again!");
-        } else {
-            print("Reloading the tracks config!");
+        if ($autoconfig_debug) {
+            if (!($tracks)){
+                //if unable to read the tracks file
+                print("Unable to read the tracks, fetching them again!<BR/>\n");
+            } else {
+                print("Reloading the tracks config!<BR/>\n");
+            }
         }
         $tracks=[];
         //parse /event/95/manage/tracks/ to find the track labels (requires sufficient rights) and saves them in a json file.
@@ -99,10 +106,14 @@ if (!(array_key_exists('tracks', $cws_config['SPC_tools']))){
                 }
             }
         }
-        print("Tracks:<BR/>\n");
-        print_r($tracks);
-        print("<BR/>\n");
-        $fwtracks=file_write_json($tracksfile,$tracks);
+        if ($autoconfig_debug) {
+            print("Tracks:<BR/>\n");
+            print_r($tracks);
+            print("<BR/>\n");
+        }
+        if (!file_write_json($tracksfile,$tracks)) {
+            error_log("SPC_tools autoconfig: unable to write $tracksfile");
+        }
     } //re-read tracks config
     //print_r($tracks);
     $cws_config['SPC_tools']['tracks']=$tracks;
