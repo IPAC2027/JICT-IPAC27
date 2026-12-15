@@ -163,21 +163,28 @@ class INDICO extends JICT_OBJ {
 
 				$user_token =$this->request( '/oauth/token', 'POST', $rqst_data, [ 'disable_cache' =>true, 'return_data' =>true ]);
 
-				$_SESSION['indico_oauth']['error'] =false;
-				$_SESSION['indico_oauth']['token'] =$user_token['access_token'];
-				
+				if (empty($user_token['access_token'])) return $this->oauth( 'error', 'Indico did not accept the login code' );
+
 				$this->api->config( 'authorization_header', 'Bearer ' .$user_token['access_token'] );
 
 				$user =$this->request( '/api/user', 'GET', false, [ 'disable_cache' =>true, 'return_data' =>true ]);
 				//print_r( $user );
 				//file_write( '/web/httpd/vhost-jacow.org/jict_ipac24/tmp/debug-user.json', $user  );
+				if (empty($user['id'])) return $this->oauth( 'error', 'Indico did not return your user profile' );
+
+				session_regenerate_id( true );
 				$user['full_name'] ="$user[first_name] $user[last_name]";
-				$_SESSION['indico_oauth']['user'] =$user;
+				$_SESSION['indico_oauth'] =[ 'error' =>false, 'token' =>$user_token['access_token'], 'user' =>$user ];
 
 				$this->api->config( 'authorization_header', 'Bearer ' .$this->cfg['indico_token'] );
 
 				$roles =$this->request( '/event/{id}/manage/roles/api/roles/', 'GET', false, [ 'return_data' =>true ]);
 		
+				if (!is_array( $roles )) {
+					error_log( "JICT login: unable to read the roles of event $this->event_id with indico_token" );
+					$roles =[];
+				}
+
 				$user_roles =[];
 				foreach ($roles as $role) {
 					foreach ($role['members'] as $member) {
@@ -190,14 +197,18 @@ class INDICO extends JICT_OBJ {
 
 				$_SESSION['indico_oauth']['user']['roles'] =$user_roles;
 				$_SESSION['indico_oauth']['user']['admin'] =in_array( 'JAD', $user_roles );
-				break;  
+				return true;
 
 			case 'authorize':
+				// Checked in indico_oauth.php: the reply must belong to a login started in this browser
+				$_SESSION['oauth_state'] =bin2hex( random_bytes( 16 ));
+
 				$authorize_url =$this->cfg['indico_server_url'] .'/oauth/authorize?'
 					.http_build_query([
 						'client_id'     =>$oauth_cfg['client_id'],
 						'redirect_uri'  =>$oauth_cfg['redirect_uri'],
 						'response_type'	=>'code',
+						'state'			=>$_SESSION['oauth_state'],
 						'scope'         =>'read:user read:everything full:everything read:legacy_api'
 						]);
 			
@@ -205,8 +216,8 @@ class INDICO extends JICT_OBJ {
 				exit;
 
 			case 'error':
-				$_SESSION['indico_oauth']['error'] =[ 'error' =>true, 'message' =>$_message ];
-				break;  
+				$_SESSION['indico_oauth'] =[ 'error' =>[ 'error' =>true, 'message' =>$_message ]];
+				return false;
 		}
 	}
 
