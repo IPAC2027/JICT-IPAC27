@@ -8,7 +8,8 @@ The `SPC_tools` entry in `conference-config.php` (per conference, not in `config
 registers these pages in the JICT tool list:
 the main `index.php` shows a "SPC tools" link (`default_page`), which opens
 `SPC_tools/index.php`, the hub linking to `vote.php`, `myvotes.php` and
-`count_votes.php`. Locally, start `php -S localhost:8000` from the repository root
+`count_votes.php`. Locally, start `php -S localhost:8000 router.php` from the
+repository root (the router blocks `data/`, `tmp/` and `logs/`, see the main README)
 and open http://localhost:8000/.
 
 Roles are Indico event role codes, configured in two lists of the entry:

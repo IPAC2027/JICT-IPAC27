@@ -8,6 +8,12 @@ You must customise conference-config.php to the parameters of your conference.
 You need to get from the JACoW IT coordinatore a oauth token for your application.
 You need to download from https://indico.jacow.org/user/tokens/ an API Toekn.
 
+*web access to data, caches and logs:*
+The importers save Indico data read with the API token (author contact details, registrants, reviews, ...) in data/ and tmp/, and logs in logs/. These folders are read by PHP only and must not be reachable from the web: the page logins do not protect them.
+- Apache: data/.htaccess, tmp/.htaccess and logs/.htaccess deny all access, and the root .htaccess blocks .git/ and hidden files (editor swap files, ...). This requires AllowOverride for the JICT directory; otherwise add equivalent rules to the server configuration.
+- PHP built-in server (local tests), which ignores .htaccess: start it from the repository root with the router, which applies the same rules, and keep it bound to localhost:
+  php -S localhost:8000 router.php
+
 *indico_stats_importer:*
 Calculates statistics about the conference (change the .htaccess if you want to call it through http).
 

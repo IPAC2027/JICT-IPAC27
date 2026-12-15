@@ -1,9 +1,12 @@
 cis/*
 data/*
+!data/.htaccess
 data_bak/*
 html/*
 logs/*
+!logs/.htaccess
 tmp/*
+!tmp/.htaccess
 *.log
 *.json
 *.tmp
