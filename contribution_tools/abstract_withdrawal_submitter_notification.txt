@@ -1,0 +1,10 @@
+[##conf_label##] Your contribution has been withdrawn: {abstract_title}
+Dear {first_name} {last_name},
+
+Thank you for submitting an abstract for ##conf_label##.
+This message is to let you know that, as requested, it has been withdrawn.
+
+Best wishes,
+
+Nicolas Delerue
+(##conf_label## Editor in chief)

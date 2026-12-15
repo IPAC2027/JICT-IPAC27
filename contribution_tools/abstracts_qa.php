@@ -16,7 +16,7 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 require_lib( 'indico', '1.0' );
-require( 'ipac26_tools.php' );
+require( 'contribution_tools.php' );
 
 $cfg =config( 'SPC_tools', false, false );
 $cfg['verbose'] =0;
@@ -59,10 +59,10 @@ if (count($_POST)>0){
 {event_link:custom-text}
 */
 
-        $_POST['subject']="[IPAC'26] Please fix your abstract: {abstract_title}";
+        $_POST['subject']="[".conf_label()."] Please fix your abstract: {abstract_title}";
 $body1="Dear {first_name} {last_name},<BR/>\n
 <BR/>\n
-Thank you for submitting an abstract for IPAC'26.<BR/>\n
+Thank you for submitting an abstract for ".conf_label().".<BR/>\n
 However, during the quality review of abstract {abstract_id} ({abstract_title}) we noticed the following problem";
 
 $body2="Could you review your abstract at <A HREF=\"https://indico.jacow.org/event/95/abstracts/".$_POST['abstract_id']."/\">https://indico.jacow.org/event/95/abstracts/".$_POST['abstract_id']."/</A> <BR/>\n
@@ -72,7 +72,7 @@ For abstracts already submitted, modifications are still possible until December
 Thank you in advance,<BR/>\n
 <BR/>\n
 Nicolas Delerue<BR/>\n
-(IPAC'26 Editor in chief)<BR/>\n
+(".conf_label()." Editor in chief)<BR/>\n
 ";
         $_POST['body']=$body1;
         if (count(explode(",",$_POST['reasons']))>1){

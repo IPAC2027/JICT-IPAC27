@@ -567,7 +567,7 @@ foreach ($ratio_groups as $group){
         //echo("Ratio chart $chart_id\n");
         //var_dump($ratios[$chart_id]);
         $charts[$chart_id] =[
-                'title' =>'Ratio: (IPAC26/'.$cname.") for ".$group,
+                'title' =>'Ratio: ('.$cfg['conf_name'].'/'.$cname.") for ".$group,
                 'type' =>'scatter',
                 'y_label' =>'registrants',
                 'series' =>false

@@ -7,7 +7,11 @@ This code is called by several code to parse and count the abstracts
 
 */
 
+// Warnings go to the browser console (see console.php), not into the page.
+require_once( __DIR__ .'/console.php' );
+
 /*** Counting ***/
+$unexpected_voters=[]; // reviewer full name => number of reviews not counted
 $_rqst_cfg=[];
 $_rqst_cfg['disable_cache'] =true;
 $data_key= $Indico->request( '/event/{id}/manage/abstracts/abstracts.json', 'GET', false, $_rqst_cfg);
@@ -30,9 +34,11 @@ for ($imc=1;$imc<=8;$imc++){
 
 $roles =$Indico->request( '/event/{id}/manage/roles/api/roles/', 'GET', false, [ 'return_data' =>true ]);
 //var_dump($roles);
+// Voter roles come from $cws_config['SPC_tools']['voter_roles'] (conference-config.php)
+$voter_roles =$cws_config['SPC_tools']['voter_roles'] ?? [ 'SPC', 'SPM', 'SPO' ];
 $voters=[];
 foreach ($roles as $role) {
-    if (in_array($role["code"],array("SPC","SPM","SPO"))){
+    if (in_array($role["code"],$voter_roles)){
         foreach($role["members"] as $member){
             /*
             $voter_found=false;
@@ -70,7 +76,7 @@ foreach ($Indico->data[$data_key]['abstracts'] as $abstract) {
     $abstract["MC"]=substr($abstract["submitted_for_tracks"][0]["code"],0,3);
     foreach($abstract["reviews"] as $review){
         if (!(array_key_exists($review["user"]["full_name"],$votes_count))){
-            print("Warning: vote by an unexpected user: ".$review["user"]["full_name"]."\n");
+            $unexpected_voters[$review["user"]["full_name"]]=($unexpected_voters[$review["user"]["full_name"]] ?? 0)+1;
             //$votes_count[$review["user"]["full_name"]]=[];
         } else {
             if (!(array_key_exists($abstract["MC"],$votes_count[$review["user"]["full_name"]]))){
@@ -96,7 +102,7 @@ foreach ($Indico->data[$data_key]['abstracts'] as $abstract) {
                 } //for each rating
                 if (!($abstract["state"]=="submitted")){
                     if (!($current_vote=="3")){
-                            $content.=$review["user"]["full_name"]." has voted on an abstract (".$abstract["id"].") that is ".$abstract["state"].".<BR/>";
+                            spc_console( $review["user"]["full_name"]." has voted on an abstract (".$abstract["id"].") that is ".$abstract["state"].".", 'info' );
                     } 
                 }
                 $votes_count[$review["user"]["full_name"]][$abstract["MC"]][$current_vote]+=1;
@@ -128,4 +134,8 @@ foreach ($Indico->data[$data_key]['abstracts'] as $abstract) {
         } // if voter exists
     } //for each review
 } //for each abstract
+
+foreach ($unexpected_voters as $name => $n) {
+    spc_console( "vote by an unexpected user (not in voter_roles: ".implode( ',', $voter_roles )."): $name, $n review(s) not counted", 'warn' );
+}
 ?>

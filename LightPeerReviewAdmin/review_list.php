@@ -114,7 +114,7 @@ var_dump($cfg['root_path']);
 $content ="";
 
 //Read table header
-$content.= file_get_contents($cfg['LPRadmin_path'].'/sortable-table_header.html');
+$content.= str_replace( [ '{path}', '{logo}' ], [ '../', $cfg['logo'] ], file_get_contents($cfg['LPRadmin_path'].'/sortable-table_header.html') );
 
 $iitem=0;
 foreach ($doc->getElementById("to-review-list")->childNodes[1]->childNodes as $item) {
