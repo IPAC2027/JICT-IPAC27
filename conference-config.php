@@ -5,7 +5,9 @@
 // Generated from conference-config-example.php for LOCAL dev.
 //
 // Values marked  TODO  must be replaced with the real IPAC27
-// values. Tokens live in conference-secrets.php (also gitignored).
+// values. This file is tracked in a PUBLIC repository: never put
+// tokens or passwords here. They go in conference-secrets.php,
+// which is gitignored.
 // ============================================================
 
 $folder_name = 'jict_ipac27';

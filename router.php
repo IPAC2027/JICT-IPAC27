@@ -5,8 +5,9 @@
     php -S localhost:8000 router.php
 
 Applies the same rules as the .htaccess files: data/, tmp/ and logs/ (data,
-caches and logs read by PHP only) and any hidden path (.git/, editor swap
-files, ...) are answered with 404. Everything else is served as usual.
+caches and logs read by PHP only), any hidden path (.git/, editor swap
+files, ...) and backup copies (x.php~, x.php.bak, ...) are answered with 404.
+Everything else is served as usual.
 
 */
 
@@ -31,6 +32,8 @@ $blocked =false;
 if (!empty($segments) && in_array( $segments[0], [ 'data', 'tmp', 'logs' ], true )) $blocked =true;
 foreach ($segments as $segment) {
     if ($segment[0] === '.') $blocked =true; // .git, .htaccess, .file.swp, ...
+    // Backup copies of PHP files would be sent as plain text
+    if (preg_match( '/~$|\.(bak|old|orig|save|sw[a-p])$|^conference-secrets\.php./i', $segment )) $blocked =true;
 }
 
 // Also check the real location, in case of symbolic links.

@@ -2,9 +2,10 @@
 # deny-all .htaccess. When using PHP's built-in server, which ignores
 # .htaccess, start it with router.php: php -S localhost:8000 router.php
 
-# Repository metadata (.git/) and hidden files such as editor swap files
+# Repository metadata (.git/), hidden files such as editor swap files, and
+# backup copies (x.php~, x.php.bak), which would be sent as plain text
 RedirectMatch 404 /\.(git|svn|hg)(/|$)
-<FilesMatch "^\.">
+<FilesMatch "(?i)(^\.|~$|\.(bak|old|orig|save|sw[a-p])$|^conference-secrets\.php.)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
