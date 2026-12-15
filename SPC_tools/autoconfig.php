@@ -12,8 +12,8 @@ if (str_contains($_SERVER["QUERY_STRING"],"debug")){
     error_reporting(E_ALL);
 } //if debug on
 
-// Discovery details are printed only with ?debug, so they don't end up in the pages.
-$autoconfig_debug =str_contains($_SERVER["QUERY_STRING"],"debug");
+// Discovery details go to the browser console (see console.php), not into the page.
+require_once( __DIR__ .'/console.php' );
 
 // DATA_PATH is the resolved data directory; $cws_config['global']['data_path'] is
 // still the raw "{root_path}/data" template, which made the cache files unwritable.
@@ -38,7 +38,7 @@ if ((!($questions))||(str_contains($_SERVER["QUERY_STRING"],"reload_config"))){
     $qid=false;
     while((!$qid)&&($abstract=next($Indico->data[$data_key]['abstracts']))){
         $base_url='/event/{id}/abstracts/'.$abstract['id'].'/review/track/'.$abstract["submitted_for_tracks"][0]['id'];
-        if ($autoconfig_debug) print($base_url."<BR/>\n");
+        spc_console( "autoconfig: looking for question IDs in ".str_replace('{id}', $cws_config['global']['indico_event_id'], $base_url) );
         $abstract_key= $Indico->request( $base_url, 'GET', false, array( 'quiet' =>true ));
         if ($Indico->data[$abstract_key]) {
             $matches = null;
@@ -48,15 +48,13 @@ if ((!($questions))||(str_contains($_SERVER["QUERY_STRING"],"reload_config"))){
             if (count($question_ids)>=2) {
                 $cws_config['SPC_tools']['first_question_id'] =$question_ids[0];
                 $cws_config['SPC_tools']['second_question_id'] =$question_ids[1];
-                if ($autoconfig_debug) {
-                    print('first_question_id= '.$cws_config['SPC_tools']['first_question_id']."<BR/>\n");
-                    print('second_question_id= '.$cws_config['SPC_tools']['second_question_id']."<BR/>\n");
-                }
+                spc_console( "autoconfig: first_question_id=".$question_ids[0].", second_question_id=".$question_ids[1], 'info' );
                 $questions=[];
                 $questions['first_question_id']=$cws_config['SPC_tools']['first_question_id'];
                 $questions['second_question_id']=$cws_config['SPC_tools']['second_question_id'];
                 if (!file_write_json($questionsfile,$questions)) {
                     error_log("SPC_tools autoconfig: unable to write $questionsfile");
+                    spc_console( "autoconfig: unable to write $questionsfile", 'error' );
                 }
                 $qid=true;
             }
@@ -76,13 +74,11 @@ if (!(array_key_exists('tracks', $cws_config['SPC_tools']))){
     //load tracks file
     $tracks=file_read_json( $tracksfile, true );
     if ((!($tracks))||(str_contains($_SERVER["QUERY_STRING"],"reload_config"))){
-        if ($autoconfig_debug) {
-            if (!($tracks)){
-                //if unable to read the tracks file
-                print("Unable to read the tracks, fetching them again!<BR/>\n");
-            } else {
-                print("Reloading the tracks config!<BR/>\n");
-            }
+        if (!($tracks)){
+            //if unable to read the tracks file
+            spc_console( "autoconfig: unable to read the tracks, fetching them again" );
+        } else {
+            spc_console( "autoconfig: reloading the tracks config" );
         }
         $tracks=[];
         //parse /event/95/manage/tracks/ to find the track labels (requires sufficient rights) and saves them in a json file.
@@ -106,13 +102,10 @@ if (!(array_key_exists('tracks', $cws_config['SPC_tools']))){
                 }
             }
         }
-        if ($autoconfig_debug) {
-            print("Tracks:<BR/>\n");
-            print_r($tracks);
-            print("<BR/>\n");
-        }
+        spc_console( "autoconfig: ".count($tracks)." tracks: ".implode( ', ', array_column( $tracks, 'code' ) ), 'info' );
         if (!file_write_json($tracksfile,$tracks)) {
             error_log("SPC_tools autoconfig: unable to write $tracksfile");
+            spc_console( "autoconfig: unable to write $tracksfile", 'error' );
         }
     } //re-read tracks config
     //print_r($tracks);

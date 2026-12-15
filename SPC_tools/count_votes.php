@@ -211,7 +211,7 @@ $content .=" <BR/>\n";
 $content .=" <BR/>\n";
 $content .=" <BR/>\n";
 
-$T->set( 'content', $content );
+$T->set( 'content', $content .spc_console_script() );
 /*
 for ($imc=1; $imc<=8; $imc++){
     $mc_sum=$votes_count["MC".$imc][1]+$votes_count["MC".$imc][2];

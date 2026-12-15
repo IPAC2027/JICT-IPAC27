@@ -405,7 +405,7 @@ $vote_table_content.="</center></P>\n";
 
 $content =$vote_table_content.$content;
 
-$T->set( 'content', $content );
+$T->set( 'content', $content .spc_console_script() );
 for ($imc=1; $imc<=8; $imc++){
     $mc_sum=$votes_count["MC".$imc][1]+$votes_count["MC".$imc][2];
     $T->set( 'MC'.$imc.'_n', "".$votes_count["MC".$imc][1]."+".$votes_count["MC".$imc][2]." = ".$mc_sum );
