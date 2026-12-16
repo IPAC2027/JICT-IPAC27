@@ -21,10 +21,10 @@ $cws_config['global']['root_url']  = rtrim( getenv( 'JICT_ROOT_URL' ) ?: 'http:/
 
 // --- Indico connection --------------------------------------
 $cws_config['global']['indico_server_url'] = 'https://indico.jacow.org';
-$cws_config['global']['indico_event_id']   = 37; # 109;
+$cws_config['global']['indico_event_id']   = 109;
 $cws_config['global']['indico_token']      = '';       // filled from conference-secrets.php
 
-$cws_config['global']['conf_name'] = 'JFIC'; // 'IPAC\'27';
+$cws_config['global']['conf_name'] = 'IPAC\'27';
 $cws_config['global']['conf_label'] = "IPAC'27"; // name shown in emails and pages (default: conf_name)
 $cws_config['global']['conf_url']  = 'https://ipac27.org';
 $cws_config['global']['logo']      = 'ipac27.png';
@@ -121,7 +121,7 @@ $cws_config['hidden_sessions']
 $cws_config['indico_importer']['refs_final'] = false;
 
 // --- Indico stats importer (TODO: set the IPAC27 registration form id) ---
-$cws_config['indico_stats_importer']['registrants_form_id']      = 35; #127;
+$cws_config['indico_stats_importer']['registrants_form_id']      = 127;
 $cws_config['indico_stats_importer']['registrants_load_extra_data'] = 1;   // read extra fields from the registration form
 
 $cws_config['page_authors_check']['filter'] = [ 'key' => 'status', 'value' => 'g' ];
@@ -157,7 +157,7 @@ $cws_config['SPC_tools'] = [
     'name'                => 'SPC tools',
     'default_page'        => '{app}/index.php',
     // Indico event role codes (Event > Roles). Users must log out/in after a change.
-    'voter_roles'         => [ 'SPC', 'SPM', 'SPO', 'IDF' ], // may open the pages AND are counted as voters
+    'voter_roles'         => [ 'SPC', 'SPM', 'SPO'], // may open the pages AND are counted as voters
     'admin_roles'         => [ 'JAD', 'EA'],                      // may open the pages, not counted as voters
     'echo_mode'           => 'web',
     'tmp_path'            => '{tmp_path}/indico',
@@ -166,7 +166,7 @@ $cws_config['SPC_tools'] = [
     'template_my_votes'   => 'template_my_votes.html',
     'template_count'      => 'template_count.html',
     // TODO: 1st-choice quota per SPC member (MC1..MC8); 2nd-choice quota is the same, expected total = 2x
-    'votes_to_cast_by_MC' => [ 1, 1, 1, 1, 1, 1, 1, 1 ],
+    'votes_to_cast_by_MC' => [ 10, 10, 10, 10, 10, 10, 10, 10 ],
 ];
 // Page access = admins + voters (do not edit; change the two lists above)
 $cws_config['SPC_tools']['allow_roles'] = array_values( array_unique( array_merge(
