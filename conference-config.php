@@ -166,7 +166,7 @@ $cws_config['SPC_tools'] = [
     'template_my_votes'   => 'template_my_votes.html',
     'template_count'      => 'template_count.html',
     // TODO: 1st-choice quota per SPC member (MC1..MC8); 2nd-choice quota is the same, expected total = 2x
-    'votes_to_cast_by_MC' => [ 10, 10, 10, 10, 10, 10, 10, 10 ],
+    'votes_to_cast_by_MC' => [ 5, 5, 5, 5, 5, 5, 5, 5 ],
 ];
 // Page access = admins + voters (do not edit; change the two lists above)
 $cws_config['SPC_tools']['allow_roles'] = array_values( array_unique( array_merge(
