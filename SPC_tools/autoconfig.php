@@ -94,8 +94,17 @@ if (!(array_key_exists('tracks', $cws_config['SPC_tools']))){
             die("Unable to identify tracks");
         } else {
             for($iloop=0;$iloop<$returnValue;$iloop++){
-                if (str_contains($matches[2][$iloop],trim($labelMatches[1][$iloop]))){
-                    $tracks[]=array( "id"=> $matches[1][$iloop], "name" => $matches[2][$iloop], "code" => trim($labelMatches[1][$iloop]));
+                $track_code=trim($labelMatches[1][$iloop]);
+                // A code with extra text after the name's prefix, e.g. code "MC2.A07: A07" for
+                // "MC2.A07: Electrostatic Accelerators": use the prefix (MC2.A07) as the code.
+                if (!str_contains($matches[2][$iloop],$track_code)
+                    && preg_match('#^\s*([^:\s]+)\s*:#', $matches[2][$iloop], $prefix)
+                    && preg_match('#^'.preg_quote($prefix[1],'#').'\s*:#', $track_code)){
+                    spc_console( "autoconfig: track ".$matches[1][$iloop]." has the code \"".$track_code."\", using \"".$prefix[1]."\"" );
+                    $track_code=$prefix[1];
+                }
+                if (str_contains($matches[2][$iloop],$track_code)){
+                    $tracks[]=array( "id"=> $matches[1][$iloop], "name" => $matches[2][$iloop], "code" => $track_code);
                 } else {
                     print("Error code (".trim($labelMatches[1][$iloop]).")not in name (".$matches[2][$iloop].")");
                     die("Unable to identify tracks");
