@@ -71,7 +71,7 @@ $T->set([
 
 $count_votes_html =!spc_can_count_votes( $cfg, $user ) ? "" : "
             <div>
-                <dt><a href='count_votes.php'>Votes by member</a></dt>
+                <dt><a href='count_votes.php' target='_blank' rel='noopener'>Votes by member</a></dt>
                 <dd>How many votes each committee member has cast in each classification.</dd>
             </div>";
 
@@ -88,7 +88,7 @@ $content ="
     </header>
 
     <div class='modes'>
-        <a class='mode' href='vote.php?text=0'>
+        <a class='mode' href='vote.php?text=0' target='_blank' rel='noopener'>
             <div class='sketch' aria-hidden='true'>
                 <div><b>MC1</b><i style='width:72%'></i><span>No vote</span></div>
                 <div class='first'><b>MC1</b><i style='width:90%'></i><span>1st choice</span></div>
@@ -100,7 +100,7 @@ $content ="
             <strong>Vote from titles</strong>
             <span>A compact list with title, speaker and affiliation. Best for scanning many abstracts.</span>
         </a>
-        <a class='mode' href='vote.php?text=1'>
+        <a class='mode' href='vote.php?text=1' target='_blank' rel='noopener'>
             <div class='sketch text' aria-hidden='true'>
                 <div><b>MC1</b><i style='--n:2'></i><i style='--n:5'></i><span>No vote</span></div>
                 <div class='first'><b>MC1</b><i style='--n:2'></i><i style='--n:6'></i><span>1st choice</span></div>
@@ -115,7 +115,7 @@ $content ="
         <h2>Check the votes</h2>
         <dl>
             <div>
-                <dt><a href='myvotes.php'>My votes</a></dt>
+                <dt><a href='myvotes.php' target='_blank' rel='noopener'>My votes</a></dt>
                 <dd>The abstracts you chose, and your count against the number expected in each classification.</dd>
             </div>$count_votes_html
         </dl>
