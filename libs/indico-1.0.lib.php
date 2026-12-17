@@ -992,7 +992,7 @@ class INDICO extends JICT_OBJ {
 				*/
 				$abs =&$abstracts[ $x['id'] ];
 
-				if (!empty($pabs) && strtotime( $x['modified_dt'] ) != $pabs['ts']) {
+				if (!empty($pabs) && strtotime( $x['modified_dt'] ?? '' ) != $pabs['ts']) {
 					$updated =false;
 					if (trim(strtolower($abs['title'])) != trim(strtolower($pabs['title']))) $updated =$abs['title_bak'] =$pabs['title'];
 					if (trim($abs['content']) != trim($pabs['content'])) $updated =$abs['content_bak'] =$pabs['content'];

@@ -76,7 +76,7 @@ global data directory (`DATA_PATH`, i.e. `<root_path>/data/`, which is gitignore
 Notes:
 - The files are not tied to an event ID. After changing `indico_event_id`, or the
   review questions or tracks in Indico, load any SPC page once with
-  `?reload_config` (or delete the two files) to rediscover them.
+  `?reload_config`, or run `make vote-data` in the repository root, to rediscover them.
 - If the event has fewer than two review questions, the question IDs stay undefined
   and every abstract shows "No vote". Add the questions in Indico and reload.
 - If a file cannot be written, the error is logged by PHP and shown in the
