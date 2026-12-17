@@ -32,43 +32,35 @@ if ($cws_config['global']['indico_event_id']==37) {
 $questions=file_read_json( $questionsfile, true );
 if ((!($questions))||(str_contains($_SERVER["QUERY_STRING"],"reload_config"))){
 
-    //Trying to get question ID:
+    // The abstracts export lists the review questions: the first two, in the order of
+    // the review form, are the 1st and 2nd choice.
+    $data_key= $Indico->request( '/event/{id}/manage/abstracts/abstracts.json', 'GET', false, array( 'quiet' =>true ));
+    $review_questions =$Indico->data[$data_key]['questions'] ?? [];
+    usort( $review_questions, fn( $a, $b ) =>$a['position'] <=> $b['position'] );
 
-    $data_key= $Indico->request( '/event/{id}/manage/abstracts/abstracts.json', 'GET', false, false);
-    $qid=false;
-    while((!$qid)&&($abstract=next($Indico->data[$data_key]['abstracts']))){
-        $base_url='/event/{id}/abstracts/'.$abstract['id'].'/review/track/'.$abstract["submitted_for_tracks"][0]['id'];
-        spc_console( "autoconfig: looking for question IDs in ".str_replace('{id}', $cws_config['global']['indico_event_id'], $base_url) );
-        $abstract_key= $Indico->request( $base_url, 'GET', false, array( 'quiet' =>true ));
-        if ($Indico->data[$abstract_key]) {
-            $matches = null;
-            //$returnValue = preg_match_all("#<div id=\\\"track-".$abstract["submitted_for_tracks"][0]['id']."-question_(.*)\\\"#", $Indico->data[$abstract_key] , $matches);
-            $returnValue = preg_match_all("#track-".$abstract["submitted_for_tracks"][0]['id']."-question_([0-9]+)\"#", $Indico->data[$abstract_key]["html"] , $matches);
-            $question_ids =array_values(array_unique($matches[1]));
-            if (count($question_ids)>=2) {
-                $cws_config['SPC_tools']['first_question_id'] =$question_ids[0];
-                $cws_config['SPC_tools']['second_question_id'] =$question_ids[1];
-                spc_console( "autoconfig: first_question_id=".$question_ids[0].", second_question_id=".$question_ids[1], 'info' );
-                $questions=[];
-                $questions['first_question_id']=$cws_config['SPC_tools']['first_question_id'];
-                $questions['second_question_id']=$cws_config['SPC_tools']['second_question_id'];
-                if (!file_write_json($questionsfile,$questions)) {
-                    error_log("SPC_tools autoconfig: unable to write $questionsfile");
-                    spc_console( "autoconfig: unable to write $questionsfile", 'error' );
-                }
-                $qid=true;
-            }
-        } // if match
-    } // while each abstract
+    if (count($review_questions)>=2) {
+        $questions=[
+            'first_question_id' =>(string)$review_questions[0]['id'],
+            'second_question_id' =>(string)$review_questions[1]['id']
+            ];
+        $cws_config['SPC_tools']['first_question_id'] =$questions['first_question_id'];
+        $cws_config['SPC_tools']['second_question_id'] =$questions['second_question_id'];
+        spc_console( sprintf( 'autoconfig: 1st choice is question %s "%s", 2nd choice is question %s "%s"',
+            $review_questions[0]['id'], $review_questions[0]['title'], $review_questions[1]['id'], $review_questions[1]['title'] ), 'info' );
+        if (!file_write_json($questionsfile,$questions)) {
+            error_log("SPC_tools autoconfig: unable to write $questionsfile");
+            spc_console( "autoconfig: unable to write $questionsfile", 'error' );
+        }
+    } else {
+        error_log( "SPC_tools autoconfig: the abstracts export has ".count($review_questions)." review questions, 2 are needed" );
+        spc_console( "autoconfig: the abstracts export has ".count($review_questions)." review questions, 2 are needed (1st and 2nd choice)", 'error' );
+    }
 } else {
     $cws_config['SPC_tools']['first_question_id']=$questions['first_question_id'];
     $cws_config['SPC_tools']['second_question_id']=$questions['second_question_id'];
 }
 
 
-
-//parse the first abstract of asbtracts.json view-source:https://indico.jacow.org/event/37/abstracts/115/reviews/16839/edit and look for "-question_"
-// or view-source:https://indico.jacow.org/event/37/abstracts/183/review/track/86
 
 if (!(array_key_exists('tracks', $cws_config['SPC_tools']))){
     //load tracks file

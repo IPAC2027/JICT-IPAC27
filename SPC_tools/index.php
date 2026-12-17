@@ -24,35 +24,106 @@ $Indico =new INDICO( $cfg );
 $user =$Indico->auth();
 if (!$user) exit;
 
+require( 'access.php' );
+
 $Indico->load();
 
+// Votes expected from each member: the same quota applies to 1st and 2nd choices
+$quotas =array_values( $cfg['votes_to_cast_by_MC'] );
+$n_mc =count( $quotas );
+$total =2 *array_sum( $quotas );
 
+if (count( array_unique( $quotas )) == 1) {
+    $quota_html ="<p>Pick $quotas[0] first choices and $quotas[0] second choices in each main classification, MC1 to MC$n_mc. That makes $total votes in all.</p>";
+
+} else {
+    $quota_html ="<p>Pick this many first choices, and as many second choices, in each main classification. That makes $total votes in all.</p>
+            <table class='quota'>
+                <thead><tr>";
+    foreach ($quotas as $i =>$q) $quota_html .="<th scope='col'>MC" .($i +1) ."</th>";
+    $quota_html .="</tr></thead>
+                <tbody><tr>" .__h( 'td', $quotas ) ."</tr></tbody>
+            </table>";
+}
+
+// Admins can open the pages, but counter.php ignores their reviews
+$roles =$_SESSION['indico_oauth']['user']['roles'] ?? [];
+$voter_roles =$cfg['voter_roles'] ?? [ 'SPC', 'SPM', 'SPO' ];
+$role_note =empty($user['public']) && !array_intersect( $voter_roles, $roles )
+    ? "<p class='note'>Your Indico role gives you access to these pages, but your own votes are not counted.</p>"
+    : "";
+
+// Development only: without OAuth, everyone uses the account of indico_token_spc_tools
+if (!empty($user['spc_token'])) $role_note .="<p class='dev'><strong>Development only.</strong> There is no login: votes and comments made here are saved in Indico as " .htmlspecialchars( $user['full_name'] ) .".</p>";
+
+$user_html =htmlspecialchars( $user['full_name'] );
+if (empty($user['public']) && empty($user['spc_token'])) $user_html .=" <a href='index.php?cmd=logout'>Log out</a>";
 
 $T =new TMPL( $cfg['template'] );
 $T->set([
-    'style' =>'main { font-size: 22px; } main ul { margin: 20px; }',
     'title' =>$cfg['name'],
     'logo' =>$cfg['logo'],
     'conf_name' =>$cfg['conf_name'],
-    'user' =>__h( 'small', $user['full_name'] ),
+    'user' =>__h( 'small', $user_html ),
     'path' =>'../',
-    'head' =>"<link rel='stylesheet' type='text/css' href='../page_edots/colors.css' />
-    <link rel='stylesheet' type='text/css' href='style.css' />",
-    'scripts' =>"",
-    'js' =>false
+    'head' =>""
     ]);
 
+$count_votes_html =!spc_can_count_votes( $cfg, $user ) ? "" : "
+            <div>
+                <dt><a href='count_votes.php' target='_blank' rel='noopener'>Votes by member</a></dt>
+                <dd>How many votes each committee member has cast in each classification.</dd>
+            </div>";
 
-$content ="";
+$content ="
+<div class='hub'>
+    <header class='intro'>
+        <div>
+            <h1>Vote on abstracts</h1>
+            $quota_html
+            <p>Each vote is saved to Indico as soon as you click, and you can change it later.</p>
+            $role_note
+        </div>
+        <img src='../$cfg[logo]' alt='$cfg[conf_name]'>
+    </header>
 
-$content .="<A HREF=\"vote.php?text=0\">Page to vote for abstracts (without full text).</A><BR/>\n";
-$content .="<A HREF=\"vote.php?text=1\">Page to vote for abstracts (with full text).</A><BR/>\n";
-$content .="<A HREF=\"myvotes.php\">Page listing the abstracts you voted for.</A><BR/>\n";
-$content .="<A HREF=\"count_votes.php\">Page counting the votes for all SPC members.</A><BR/>\n";
+    <div class='modes'>
+        <a class='mode' href='vote.php?text=0' target='_blank' rel='noopener'>
+            <div class='sketch' aria-hidden='true'>
+                <div><b>MC1</b><i style='width:72%'></i><span>No vote</span></div>
+                <div class='first'><b>MC1</b><i style='width:90%'></i><span>1st choice</span></div>
+                <div><b>MC2</b><i style='width:58%'></i><span>No vote</span></div>
+                <div class='second'><b>MC2</b><i style='width:80%'></i><span>2nd choice</span></div>
+                <div><b>MC3</b><i style='width:66%'></i><span>No vote</span></div>
+                <div><b>MC3</b><i style='width:84%'></i><span>No vote</span></div>
+            </div>
+            <strong>Vote from titles</strong>
+            <span>A compact list with title, speaker and affiliation. Best for scanning many abstracts.</span>
+        </a>
+        <a class='mode' href='vote.php?text=1' target='_blank' rel='noopener'>
+            <div class='sketch text' aria-hidden='true'>
+                <div><b>MC1</b><i style='--n:2'></i><i style='--n:5'></i><span>No vote</span></div>
+                <div class='first'><b>MC1</b><i style='--n:2'></i><i style='--n:6'></i><span>1st choice</span></div>
+                <div><b>MC2</b><i></i><i style='--n:5'></i><span>No vote</span></div>
+            </div>
+            <strong>Vote with full abstracts</strong>
+            <span>The same list with the text of each abstract. Best for reading before you decide.</span>
+        </a>
+    </div>
+
+    <section class='checks'>
+        <h2>Check the votes</h2>
+        <dl>
+            <div>
+                <dt><a href='myvotes.php' target='_blank' rel='noopener'>My votes</a></dt>
+                <dd>The abstracts you chose, and your count against the number expected in each classification.</dd>
+            </div>$count_votes_html
+        </dl>
+    </section>
+</div>
+";
 
 $T->set( 'content', $content );
-
-$T->set( 'done_n', 0 );
 
 echo $T->get();
 

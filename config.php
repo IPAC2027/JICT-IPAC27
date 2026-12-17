@@ -12,6 +12,7 @@ $cws_config =[
 		'indico_server_url' =>'', // https://indico.jacow.org
 		'indico_event_id'	=>'', // XY
 		'indico_token'		=>'', // indp_....
+		'indico_token_spc_tools' =>'', // DEVELOPMENT ONLY, set in conference-secrets-local.php: SPC_tools access when indico_oauth is not configured
 
 		'indico_oauth' =>[
 			'client_id'		=>"", // ask the Indico Team
@@ -587,6 +588,9 @@ $cws_config =[
 
 
 if (empty($cws_config['global']['root_path'])) require( 'conference-config.php' );
+
+// Optional, development only: indico_token_spc_tools (see SPC_tools/README.md)
+if (is_file( __DIR__ .'/conference-secrets-local.php' )) require( __DIR__ .'/conference-secrets-local.php' );
 
 define( 'ROOT_PATH', $cws_config['global']['root_path'] );
 

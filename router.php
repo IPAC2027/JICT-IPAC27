@@ -33,7 +33,7 @@ if (!empty($segments) && in_array( $segments[0], [ 'data', 'tmp', 'logs' ], true
 foreach ($segments as $segment) {
     if ($segment[0] === '.') $blocked =true; // .git, .htaccess, .file.swp, ...
     // Backup copies of PHP files would be sent as plain text
-    if (preg_match( '/~$|\.(bak|old|orig|save|sw[a-p])$|^conference-secrets\.php./i', $segment )) $blocked =true;
+    if (preg_match( '/~$|\.(bak|old|orig|save|sw[a-p])$|^conference-secrets(-local)?\.php./i', $segment )) $blocked =true;
 }
 
 // Also check the real location, in case of symbolic links.

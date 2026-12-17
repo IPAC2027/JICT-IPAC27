@@ -5,7 +5,7 @@
 # Repository metadata (.git/), hidden files such as editor swap files, and
 # backup copies (x.php~, x.php.bak), which would be sent as plain text
 RedirectMatch 404 /\.(git|svn|hg)(/|$)
-<FilesMatch "(?i)(^\.|~$|\.(bak|old|orig|save|sw[a-p])$|^conference-secrets\.php.)">
+<FilesMatch "(?i)(^\.|~$|\.(bak|old|orig|save|sw[a-p])$|^conference-secrets(-local)?\.php.)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

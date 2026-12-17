@@ -159,6 +159,7 @@ $cws_config['SPC_tools'] = [
     // Indico event role codes (Event > Roles). Users must log out/in after a change.
     'voter_roles'         => [ 'SPC', 'SPM', 'SPO'], // may open the pages AND are counted as voters
     'admin_roles'         => [ 'JAD', 'EA'],                      // may open the pages, not counted as voters
+    'count_votes_roles'   => [ 'SPC', 'JAD' ],                    // of the roles above, may see the votes of all members (count_votes.php)
     'echo_mode'           => 'web',
     'tmp_path'            => '{tmp_path}/indico',
     'template'            => 'template.html',
