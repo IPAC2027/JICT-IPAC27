@@ -2,6 +2,7 @@
 
 /* Initial version by Stefano.Deiuri@Elettra.Eu
 
+2026.12.17 - SPC_tools: indico_token_spc_tools (development only), used when indico_oauth is not configured
 2026.02.10 - nicolas.delerue@ijclab.in2p3.fr: change oauth redirection using cookie to know where the visitor came from.
 2025.11.20 - nicolas.delerue@ijclab.in2p3.fr: improve statistics
 2025.11.10 - nicolas.delerue@ijclab.in2p3.fr: fix problem related to $_server [PWD] being empty
@@ -71,6 +72,10 @@ class INDICO extends JICT_OBJ {
 		session_start();
 
 		if (empty($this->cfg['indico_oauth']) || empty($this->cfg['indico_oauth']['client_id'])) {
+			if (($this->cfg['app'] ?? '') == 'SPC_tools' && !empty($this->cfg['indico_token_spc_tools'])) return $this->auth_spc_token();
+
+			unset( $_SESSION['indico_oauth'] ); // the SPC token is not a login for the other pages
+
 			$user =[
 				'full_name' =>'public',
 				'email' =>'public',
@@ -79,6 +84,8 @@ class INDICO extends JICT_OBJ {
 
 			return $user;
 		}
+
+		if (!empty($_SESSION['indico_oauth']['spc_token'])) $_SESSION['indico_oauth'] =false; // set before OAuth was configured
 
 		$login_message ="To use the utility please login with your Indico account<br /><br /><a href='$_SERVER[PHP_SELF]?cmd=login'>Log In</a>";
 
@@ -146,6 +153,92 @@ class INDICO extends JICT_OBJ {
 	}
 
 	//-----------------------------------------------------------------------------
+	// DEVELOPMENT ONLY: there is no login, don't set the token on a public server.
+	// SPC_tools without OAuth: every visitor acts as the owner of indico_token_spc_tools.
+	// The owner needs one of the allow_roles, as with OAuth.
+	function auth_spc_token() {
+		$token =$this->cfg['indico_token_spc_tools'];
+		$login =$_SESSION['spc_token_login'] ?? false;
+
+		// ?cmd=logout reads the profile and the roles again
+		if (empty($login) || $login['token'] !== $token || ($_GET['cmd'] ?? '') == 'logout') {
+			unset( $_SESSION['spc_token_login'] );
+
+			ob_start(); // the API requests can print messages
+			$ok =$this->login_with_token( $token );
+			ob_end_clean();
+
+			if (!$ok) {
+				$_SESSION['indico_oauth'] =false;
+				error_log( 'JICT login: Indico did not accept indico_token_spc_tools' );
+				http_response_code( 500 );
+				echo "Indico did not accept indico_token_spc_tools. Check the token and its scopes in conference-secrets-local.php.";
+				exit;
+			}
+
+			$login =$_SESSION['indico_oauth'];
+			$login['spc_token'] =true;
+			$login['user']['spc_token'] =true;
+		}
+
+		$user =$login['user'];
+		$allow_roles =$this->cfg['allow_roles'] ?? [];
+		$allowed =empty($allow_roles) || ($allow_roles[0] == '*' ? !empty($user['roles']) : array_intersect( $allow_roles, $user['roles'] ));
+
+		file_write( sprintf( "%s/users.log", $this->cfg['logs_path']),
+			sprintf( "%s - %s (%s: SPC TOKEN) -%s\n", date('Y-m-d H:i:s'), $user['full_name'], $allowed ? 'OK' : 'KO', $_SERVER['PHP_SELF'] ),
+			'a');
+
+		if (!$allowed) {
+			$_SESSION['indico_oauth'] =false;
+			http_response_code( 403 );
+			echo "The owner of indico_token_spc_tools (" .htmlspecialchars( $user['full_name'] ) .") needs one of these Indico roles: " .implode( ', ', $allow_roles );
+			exit;
+		}
+
+		$_SESSION['spc_token_login'] =$_SESSION['indico_oauth'] =$login;
+
+		return $user;
+	}
+
+	//-----------------------------------------------------------------------------
+	// Open the session of the owner of $_token (OAuth access token or personal API token).
+	// The profile is read with that token, the event roles with indico_token.
+	function login_with_token( $_token ) {
+		$this->api->config( 'authorization_header', 'Bearer ' .$_token );
+
+		$user =$this->request( '/api/user', 'GET', false, [ 'disable_cache' =>true, 'return_data' =>true ]);
+		$response_code =$this->api->response_code;
+
+		$this->api->config( 'authorization_header', 'Bearer ' .$this->cfg['indico_token'] );
+
+		if ($response_code != 200 || !is_array( $user ) || empty($user['id'])) return false;
+
+		$roles =$this->request( '/event/{id}/manage/roles/api/roles/', 'GET', false, [ 'return_data' =>true ]);
+
+		if (!is_array( $roles )) {
+			error_log( "JICT login: unable to read the roles of event $this->event_id with indico_token" );
+			$roles =[];
+		}
+
+		$user_roles =[];
+		foreach ($roles as $role) {
+			foreach ($role['members'] as $member) {
+				if ($member['id'] == $user['id']) $user_roles[] =$role['code'];
+			}
+		}
+
+		$user['full_name'] ="$user[first_name] $user[last_name]";
+		$user['roles'] =$user_roles;
+		$user['admin'] =in_array( 'JAD', $user_roles );
+
+		session_regenerate_id( true );
+		$_SESSION['indico_oauth'] =[ 'error' =>false, 'token' =>$_token, 'user' =>$user ];
+
+		return true;
+	}
+
+	//-----------------------------------------------------------------------------
 	function oauth( $_request, $_message =false ) {
 //		global $indico_api, $cws_config;
 
@@ -165,38 +258,8 @@ class INDICO extends JICT_OBJ {
 
 				if (empty($user_token['access_token'])) return $this->oauth( 'error', 'Indico did not accept the login code' );
 
-				$this->api->config( 'authorization_header', 'Bearer ' .$user_token['access_token'] );
+				if (!$this->login_with_token( $user_token['access_token'] )) return $this->oauth( 'error', 'Indico did not return your user profile' );
 
-				$user =$this->request( '/api/user', 'GET', false, [ 'disable_cache' =>true, 'return_data' =>true ]);
-				//print_r( $user );
-				//file_write( '/web/httpd/vhost-jacow.org/jict_ipac24/tmp/debug-user.json', $user  );
-				if (empty($user['id'])) return $this->oauth( 'error', 'Indico did not return your user profile' );
-
-				session_regenerate_id( true );
-				$user['full_name'] ="$user[first_name] $user[last_name]";
-				$_SESSION['indico_oauth'] =[ 'error' =>false, 'token' =>$user_token['access_token'], 'user' =>$user ];
-
-				$this->api->config( 'authorization_header', 'Bearer ' .$this->cfg['indico_token'] );
-
-				$roles =$this->request( '/event/{id}/manage/roles/api/roles/', 'GET', false, [ 'return_data' =>true ]);
-		
-				if (!is_array( $roles )) {
-					error_log( "JICT login: unable to read the roles of event $this->event_id with indico_token" );
-					$roles =[];
-				}
-
-				$user_roles =[];
-				foreach ($roles as $role) {
-					foreach ($role['members'] as $member) {
-						if ($member['id'] == $user['id']) {
-							$user_roles[] =$role['code'];
-							// if ($role['code'] == 'JAD') $_SESSION['indico_oauth']['user']['admin'] =true;
-						}
-					}
-				}
-
-				$_SESSION['indico_oauth']['user']['roles'] =$user_roles;
-				$_SESSION['indico_oauth']['user']['admin'] =in_array( 'JAD', $user_roles );
 				return true;
 
 			case 'authorize':

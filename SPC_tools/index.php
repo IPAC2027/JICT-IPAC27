@@ -51,8 +51,11 @@ $role_note =empty($user['public']) && !array_intersect( $voter_roles, $roles )
     ? "<p class='note'>Your Indico role gives you access to these pages, but your own votes are not counted.</p>"
     : "";
 
+// Development only: without OAuth, everyone uses the account of indico_token_spc_tools
+if (!empty($user['spc_token'])) $role_note .="<p class='dev'><strong>Development only.</strong> There is no login: votes and comments made here are saved in Indico as " .htmlspecialchars( $user['full_name'] ) .".</p>";
+
 $user_html =htmlspecialchars( $user['full_name'] );
-if (empty($user['public'])) $user_html .=" <a href='index.php?cmd=logout'>Log out</a>";
+if (empty($user['public']) && empty($user['spc_token'])) $user_html .=" <a href='index.php?cmd=logout'>Log out</a>";
 
 $T =new TMPL( $cfg['template'] );
 $T->set([

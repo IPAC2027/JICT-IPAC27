@@ -30,7 +30,31 @@ Set `votes_to_cast_by_MC` to eight quotas, ordered MC1–MC8. Without this entry
 Each quota applies separately to first
 and second choices, and the counters warn rather than enforce limits.
 
-The global Indico event ID, API token, and OAuth credentials must be configured.
+**Development only: access without OAuth, `indico_token_spc_tools`**
+
+For local development and tests. Never create this file on a public server; use OAuth there.
+
+If `indico_oauth` has no `client_id`, create `conference-secrets-local.php` in the
+repository root (gitignored, loaded by `config.php` if it exists) with a personal
+Indico API token:
+
+    <?php
+    $cws_config['global']['indico_token_spc_tools'] ='indp_...';
+
+Create the token at `<indico_server_url>/user/tokens/` with the scopes "User information
+(read only)" and "Everything (all methods)". Its owner needs one of the `voter_roles`
+or `admin_roles`. After changing the owner's roles, open `index.php?cmd=logout` to
+read them again.
+
+There is no login page in this mode: **everyone who can open the pages acts as the
+token's owner**, and all votes and comments are saved under that name. The index page
+shows a "Development only" notice with that name. The token is
+ignored once OAuth is configured, and applies to `SPC_tools/` and to `stats.php` and
+`abstracts_qa.php` in `contribution_tools/`, which use the same configuration entry.
+Without this file, the pages are open without a user and votes cannot be saved.
+
+The global Indico event ID and API token must be configured, with OAuth credentials or
+`indico_token_spc_tools`.
 Check the target event before voting: votes immediately update Indico reviews.
 The data and cache directories must be writable.
 
