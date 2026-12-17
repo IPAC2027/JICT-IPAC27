@@ -25,6 +25,14 @@ $Indico =new INDICO( $cfg );
 $user =$Indico->auth();
 if (!$user) exit;
 
+require( 'access.php' );
+if (!spc_can_count_votes( $cfg, $user )) {
+    http_response_code( 403 );
+    echo "The votes by member are only open to these Indico roles: " .implode( ', ', spc_count_votes_roles( $cfg ))
+        .".<br /><br /><a href='index.php'>Back to $cfg[name]</a>";
+    exit;
+}
+
 
 $Indico->load();
 

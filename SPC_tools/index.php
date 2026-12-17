@@ -24,6 +24,8 @@ $Indico =new INDICO( $cfg );
 $user =$Indico->auth();
 if (!$user) exit;
 
+require( 'access.php' );
+
 $Indico->load();
 
 // Votes expected from each member: the same quota applies to 1st and 2nd choices
@@ -67,6 +69,12 @@ $T->set([
     'head' =>""
     ]);
 
+$count_votes_html =!spc_can_count_votes( $cfg, $user ) ? "" : "
+            <div>
+                <dt><a href='count_votes.php'>Votes by member</a></dt>
+                <dd>How many votes each committee member has cast in each classification.</dd>
+            </div>";
+
 $content ="
 <div class='hub'>
     <header class='intro'>
@@ -109,11 +117,7 @@ $content ="
             <div>
                 <dt><a href='myvotes.php'>My votes</a></dt>
                 <dd>The abstracts you chose, and your count against the number expected in each classification.</dd>
-            </div>
-            <div>
-                <dt><a href='count_votes.php'>Votes by member</a></dt>
-                <dd>How many votes each committee member has cast in each classification.</dd>
-            </div>
+            </div>$count_votes_html
         </dl>
     </section>
 </div>

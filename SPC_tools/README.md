@@ -12,14 +12,17 @@ the main `index.php` shows a "SPC tools" link (`default_page`), which opens
 repository root (the router blocks `data/`, `tmp/` and `logs/`, see the main README)
 and open http://localhost:8000/.
 
-Roles are Indico event role codes, configured in two lists of the entry:
+Roles are Indico event role codes, configured in three lists of the entry:
 
 - `voter_roles` (default `SPC`, `SPM`, `SPO`): may open the pages, and their
   reviews are counted as votes by `counter.php` (`count_votes.php`, `myvotes.php`).
   Reviews by anyone else are reported as "vote by an unexpected user" and ignored.
 - `admin_roles` (default `JAD`): may open the pages but are not counted as voters.
+- `count_votes_roles` (default `SPC`, `JAD`): may see the votes of all members in
+  `count_votes.php`. Others get an error there, and no link in `index.php`. These roles
+  must also be in one of the two lists above.
 
-`allow_roles`, used by the login check, is built from the two lists right after the
+`allow_roles`, used by the login check, is built from the first two lists right after the
 entry; don't edit it directly. Roles are read at login and kept in the session:
 after changing the event, the lists or a user's roles, log out (`?cmd=logout`) and
 log in again. Voters only need reviewer rights on their tracks in Indico; reading
