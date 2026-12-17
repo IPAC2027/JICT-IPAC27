@@ -90,21 +90,21 @@ $content ="
     <div class='modes'>
         <a class='mode' href='vote.php?text=0' target='_blank' rel='noopener'>
             <div class='sketch' aria-hidden='true'>
-                <div><b>MC1</b><i style='width:72%'></i><span>No vote</span></div>
-                <div class='first'><b>MC1</b><i style='width:90%'></i><span>1st choice</span></div>
-                <div><b>MC2</b><i style='width:58%'></i><span>No vote</span></div>
-                <div class='second'><b>MC2</b><i style='width:80%'></i><span>2nd choice</span></div>
-                <div><b>MC3</b><i style='width:66%'></i><span>No vote</span></div>
-                <div><b>MC3</b><i style='width:84%'></i><span>No vote</span></div>
+                <div><b>101</b><b>1</b><b>MC1</b><i style='width:72%'></i><i class='who' style='width:80%'></i><i class='who' style='width:90%'></i><span>No vote</span></div>
+                <div class='first'><b>102</b><b>2</b><b>MC1</b><i style='width:90%'></i><i class='who' style='width:65%'></i><i class='who' style='width:75%'></i><span>1st choice</span></div>
+                <div><b>103</b><b>3</b><b>MC2</b><i style='width:58%'></i><i class='who' style='width:90%'></i><i class='who' style='width:60%'></i><span>No vote</span></div>
+                <div class='second'><b>104</b><b>4</b><b>MC2</b><i style='width:80%'></i><i class='who' style='width:70%'></i><i class='who' style='width:95%'></i><span>2nd choice</span></div>
+                <div><b>105</b><b>5</b><b>MC3</b><i style='width:66%'></i><i class='who' style='width:85%'></i><i class='who' style='width:70%'></i><span>No vote</span></div>
+                <div><b>106</b><b>6</b><b>MC3</b><i style='width:84%'></i><i class='who' style='width:60%'></i><i class='who' style='width:85%'></i><span>No vote</span></div>
             </div>
             <strong>Vote from titles</strong>
             <span>A compact list with title, speaker and affiliation. Best for scanning many abstracts.</span>
         </a>
         <a class='mode' href='vote.php?text=1' target='_blank' rel='noopener'>
             <div class='sketch text' aria-hidden='true'>
-                <div><b>MC1</b><i style='--n:2'></i><i style='--n:5'></i><span>No vote</span></div>
-                <div class='first'><b>MC1</b><i style='--n:2'></i><i style='--n:6'></i><span>1st choice</span></div>
-                <div><b>MC2</b><i></i><i style='--n:5'></i><span>No vote</span></div>
+                <div><b>101</b><b>1</b><b>MC1</b><i style='--n:2'></i><i class='who'></i><i class='who' style='--n:2'></i><i style='--n:5'></i><span>No vote</span></div>
+                <div class='first'><b>102</b><b>2</b><b>MC1</b><i style='--n:2'></i><i class='who'></i><i class='who' style='--n:2'></i><i style='--n:6'></i><span>1st choice</span></div>
+                <div><b>103</b><b>3</b><b>MC2</b><i style='--n:1'></i><i class='who'></i><i class='who' style='--n:2'></i><i style='--n:5'></i><span>No vote</span></div>
             </div>
             <strong>Vote with full abstracts</strong>
             <span>The same list with the text of each abstract. Best for reading before you decide.</span>
