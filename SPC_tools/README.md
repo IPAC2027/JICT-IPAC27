@@ -60,16 +60,15 @@ The data and cache directories must be writable.
 
 **Cached event settings: `questions_numbers.json` and `conference_tracks.json`**
 
-`autoconfig.php` (loaded by every SPC page) needs two values from Indico that
-are not in the abstracts export. It discovers them once and caches them in the
+`autoconfig.php` (loaded by every SPC page) needs two values from Indico.
+It discovers them once and caches them in the
 global data directory (`DATA_PATH`, i.e. `<root_path>/data/`, which is gitignored):
 
 - `questions_numbers.json`: the IDs of the review questions used for the
   1st and 2nd choice, e.g. `{"first_question_id":"19","second_question_id":"20"}`.
-  Found by opening review forms (`/event/<id>/abstracts/<abstract>/review/track/<track>`)
-  with the API token and reading the `track-<track>-question_<N>` fields: the first
-  two question IDs are taken as 1st and 2nd choice, so the review form must list
-  them in that order.
+  Read from the `questions` list of the abstracts export
+  (`/event/<id>/manage/abstracts/abstracts.json`): the first two questions, in the
+  order of the review form, are taken as 1st and 2nd choice.
 - `conference_tracks.json`: the list of tracks `[{"id", "name", "code"}, ...]`
   used for the "Change track" menus. Parsed from `/event/<id>/manage/tracks/`,
   which needs management rights for the API token owner.
@@ -78,11 +77,8 @@ Notes:
 - The files are not tied to an event ID. After changing `indico_event_id`, or the
   review questions or tracks in Indico, load any SPC page once with
   `?reload_config` (or delete the two files) to rediscover them.
-- Discovery makes many Indico requests, so the first page load is slow (about
-  30 s); later loads read the files.
-- If discovery fails, the question IDs stay undefined and every abstract shows
-  "No vote". You can then write `questions_numbers.json` by hand, taking the IDs
-  from the HTML of an abstract's review form (search for `-question_`).
+- If the event has fewer than two review questions, the question IDs stay undefined
+  and every abstract shows "No vote". Add the questions in Indico and reload.
 - If a file cannot be written, the error is logged by PHP and shown in the
   browser console.
 
