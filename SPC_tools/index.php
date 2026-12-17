@@ -56,7 +56,7 @@ $role_note =empty($user['public']) && !array_intersect( $voter_roles, $roles )
 // Development only: without OAuth, everyone uses the account of indico_token_spc_tools
 if (!empty($user['spc_token'])) $role_note .="<p class='dev'><strong>Development only.</strong> There is no login: votes and comments made here are saved in Indico as " .htmlspecialchars( $user['full_name'] ) .".</p>";
 
-$user_html =htmlspecialchars( $user['full_name'] );
+$user_html =htmlspecialchars( $user['email'] );
 
 $T =new TMPL( $cfg['template'] );
 $T->set([
